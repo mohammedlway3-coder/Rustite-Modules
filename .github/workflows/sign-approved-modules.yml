@@ -1,0 +1,41 @@
+name: Sign approved Marketplace modules
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "modules/**"
+
+permissions:
+  contents: write
+
+jobs:
+  sign-and-index:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install signing dependency
+        run: python -m pip install --disable-pip-version-check cryptography
+      - name: Validate modules
+        run: python tools/validate_modules.py
+      - name: Sign manifests and rebuild index
+        env:
+          RUSTITE_MARKETPLACE_PRIVATE_KEY_PEM: ${{ secrets.RUSTITE_MARKETPLACE_PRIVATE_KEY_PEM }}
+        run: python tools/build_signed_index.py
+      - name: Commit signed metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modules/**/manifest.json index.json
+          if git diff --cached --quiet; then
+            echo "No metadata changes to commit."
+            exit 0
+          fi
+          git commit -m "Sign approved Marketplace module metadata"
+          git push
