@@ -40,7 +40,7 @@ def main():
         seen.add(module_id)
 
         required = ["schemaVersion", "id", "name", "version", "description",
-                    "componentType", "publisher", "compatibility", "artifacts", "android"]
+                    "license", "componentType", "publisher", "compatibility", "artifacts", "android"]
         missing = [key for key in required if key not in data]
         if missing:
             fail(f"{module_id}: missing fields: {', '.join(missing)}")
@@ -49,7 +49,7 @@ def main():
         if not VERSION_RE.fullmatch(str(data["version"])):
             fail(f"{module_id}: invalid semantic version")
 
-        for key in ("name", "description"):
+        for key in ("name", "description", "license"):
             if not isinstance(data[key], str) or not data[key].strip():
                 fail(f"{module_id}: {key} must be non-empty")
         if not isinstance(data["publisher"], dict) or not str(data["publisher"].get("displayName", "")).strip():
