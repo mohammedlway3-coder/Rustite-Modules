@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "modules/**"
+      - "module-sources/calculator/**"
+      - ".github/workflows/build-calculator-module.yml"
       - "module.schema.json"
       - ".github/workflows/validate-modules.yml"
   push:
@@ -27,3 +29,23 @@ jobs:
           python-version: "3.12"
       - name: Validate module manifests and artifacts
         run: python tools/validate_modules.py
+      - uses: actions/setup-java@v4
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
+        with:
+          gradle-version: "8.9"
+      - uses: android-actions/setup-android@v3
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
+        with:
+          packages: platform-tools
+      - name: Compile calculator module
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
+        working-directory: module-sources/calculator
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          gradle :app:assembleDebug --no-daemon
