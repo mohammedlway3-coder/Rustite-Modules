@@ -3,13 +3,14 @@
   "title": "Rustite Module Manifest v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "id", "name", "version", "description", "componentType", "publisher", "compatibility", "artifacts", "android"],
+  "required": ["schemaVersion", "id", "name", "version", "description", "license", "componentType", "publisher", "compatibility", "artifacts", "android"],
   "properties": {
     "schemaVersion": { "const": 1 },
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9-]+){1,5}$" },
     "name": { "type": "string", "minLength": 1, "maxLength": 80 },
     "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([+-][A-Za-z0-9.-]+)?$" },
     "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "license": { "type": "string", "minLength": 1, "maxLength": 80 },
     "componentType": { "const": "android_app" },
     "publisher": {
       "type": "object", "additionalProperties": false, "required": ["displayName"],
