@@ -150,6 +150,8 @@ jobs:
       - name: Open artifact submission pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          MODULE_VERSION: ${{ inputs.version }}
+          MODULE_VERSION_CODE: ${{ inputs.version_code }}
         run: |
           set -euo pipefail
           VERSION="$MODULE_VERSION"
