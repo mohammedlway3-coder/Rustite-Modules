@@ -1,6 +1,7 @@
 name: Sign approved Marketplace modules
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
