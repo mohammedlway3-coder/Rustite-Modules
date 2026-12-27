@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ROOT / "modules"
-ID_RE = re.compile(r"^[a-z][a-z0-9]*(\\.[a-z0-9-]+){1,5}$")
-VERSION_RE = re.compile(r"^[0-9]+\\.[0-9]+\\.[0-9]+([+-][A-Za-z0-9.-]+)?$")
+ID_RE = re.compile(r"^[a-z][a-z0-9]*(\.[a-z0-9-]+){1,5}$")
+VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+([+-][A-Za-z0-9.-]+)?$")
 MAX_ARTIFACT = 90_000_000
 
 
@@ -63,7 +63,7 @@ def main():
         for key in ("packageName", "versionCode", "signingCertificateSha256"):
             if key not in android:
                 fail(f"{module_id}: android.{key} is required")
-        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+", android["packageName"]):
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+", android["packageName"]):
             fail(f"{module_id}: invalid Android package name")
         if int(android["versionCode"]) < 1 or not re.fullmatch(r"[a-fA-F0-9]{64}", android["signingCertificateSha256"]):
             fail(f"{module_id}: invalid Android version or certificate fingerprint")
