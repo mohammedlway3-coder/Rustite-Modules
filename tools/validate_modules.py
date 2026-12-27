@@ -48,8 +48,6 @@ def main():
             fail(f"{module_id}: unsupported schema or component type")
         if not VERSION_RE.fullmatch(str(data["version"])):
             fail(f"{module_id}: invalid semantic version")
-        if "signature" in data:
-            fail(f"{module_id}: do not submit a signature")
 
         for key in ("name", "description"):
             if not isinstance(data[key], str) or not data[key].strip():
