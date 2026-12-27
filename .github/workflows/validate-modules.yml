@@ -1,0 +1,28 @@
+name: Validate module submissions
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "modules/**"
+      - "module.schema.json"
+      - ".github/workflows/validate-modules.yml"
+  push:
+    branches: [main]
+    paths:
+      - "modules/**"
+      - "module.schema.json"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate module manifests and artifacts
+        run: python tools/validate_modules.py
