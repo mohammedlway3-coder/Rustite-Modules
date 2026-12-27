@@ -29,3 +29,5 @@ Pull requests are validated automatically. Maintainers review submissions and th
 - A valid signature proves approved provenance and integrity, not that software is harmless. Review permissions and publisher details before installing.
 
 The initial index is empty. Android companion-app modules are the first supported artifact type.
+
+The repository-level GPL-3.0 license covers the repository's own infrastructure and documentation where applicable. Each submitted module must declare its own license in its manifest; publishers are responsible for having the rights to distribute that module.
