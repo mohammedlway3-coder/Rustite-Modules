@@ -128,7 +128,7 @@ jobs:
             "name": "Rustite Calculator",
             "version": version,
             "description": "A lightweight offline calculator with parentheses, decimals, percentages, and standard operator precedence.",
-            "license": "Apache-2.0",
+            "license": "GPL-3.0-only",
             "componentType": "android_app",
             "publisher": {"displayName": "Rustite"},
             "compatibility": {"minRustiteVersionCode": 22, "minAndroidApi": 26},
