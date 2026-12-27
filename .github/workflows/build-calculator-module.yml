@@ -1,0 +1,134 @@
+name: Build calculator module
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Semantic module version
+        required: true
+        default: "1.0.0"
+        type: string
+      version_code:
+        description: Android version code
+        required: true
+        default: "1"
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android SDK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Restore dedicated module signing key
+        env:
+          SIGNING_JSON: ${{ secrets.RUSTITE_CALCULATOR_SIGNING_JSON }}
+        run: |
+          set -euo pipefail
+          test -n "$SIGNING_JSON"
+          python3 - <<'PY'
+          import base64, json, os
+          data = json.loads(os.environ["SIGNING_JSON"])
+          required = ["keystoreBase64", "storePassword", "keyAlias", "keyPassword"]
+          if any(not data.get(key) for key in required):
+              raise SystemExit("Calculator signing secret is incomplete.")
+          path = os.path.join(os.environ["RUNNER_TEMP"], "calculator-release.jks")
+          with open(path, "wb") as output:
+              output.write(base64.b64decode(data["keystoreBase64"], validate=True))
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"MODULE_KEYSTORE_PATH={path}\n")
+              env.write(f"MODULE_KEYSTORE_PASSWORD={data['storePassword']}\n")
+              env.write(f"MODULE_KEY_ALIAS={data['keyAlias']}\n")
+              env.write(f"MODULE_KEY_PASSWORD={data['keyPassword']}\n")
+          PY
+      - name: Build signed calculator APK
+        working-directory: module-sources/calculator
+        run: |
+          set -euo pipefail
+          gradle :app:assembleRelease --no-daemon \
+            -PmoduleVersion="${{ inputs.version }}" \
+            -PmoduleVersionCode="${{ inputs.version_code }}"
+      - name: Publish versioned artifact and manifest
+        env:
+          MODULE_VERSION: ${{ inputs.version }}
+          MODULE_VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          set -euo pipefail
+          VERSION="$MODULE_VERSION"
+          VERSION_CODE="$MODULE_VERSION_CODE"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([+-][A-Za-z0-9.-]+)?$ ]]; then
+            echo "Invalid semantic version"; exit 1
+          fi
+          if [[ ! "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Invalid Android version code"; exit 1
+          fi
+          APK="module-sources/calculator/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          DEST="modules/dev.rustite.calculator/releases/$VERSION"
+          mkdir -p "$DEST"
+          cp "$APK" "$DEST/calculator-$VERSION.apk"
+          SIZE="$(stat -c%s "$DEST/calculator-$VERSION.apk")"
+          SHA="$(sha256sum "$DEST/calculator-$VERSION.apk" | cut -d' ' -f1)"
+          CERT="$(keytool -list -v -keystore "$MODULE_KEYSTORE_PATH" -storepass "$MODULE_KEYSTORE_PASSWORD" -alias "$MODULE_KEY_ALIAS" | awk -F': ' '/SHA256:/{gsub(":", "", $2); print tolower($2); exit}')"
+          test "${#CERT}" -eq 64
+          export ARTIFACT_SIZE="$SIZE" ARTIFACT_SHA256="$SHA" CERT_SHA256="$CERT"
+          python3 - <<'PY'
+          import json, os
+          version = os.environ["MODULE_VERSION"]
+          data = {
+            "schemaVersion": 1,
+            "id": "dev.rustite.calculator",
+            "name": "Rustite Calculator",
+            "version": version,
+            "description": "A lightweight offline calculator with parentheses, decimals, percentages, and standard operator precedence.",
+            "license": "Apache-2.0",
+            "componentType": "android_app",
+            "publisher": {"displayName": "Rustite"},
+            "compatibility": {"minRustiteVersionCode": 22, "minAndroidApi": 26},
+            "artifacts": {"full": {
+              "path": f"releases/{version}/calculator-{version}.apk",
+              "sizeBytes": int(os.environ["ARTIFACT_SIZE"]),
+              "sha256": os.environ["ARTIFACT_SHA256"]
+            }},
+            "android": {
+              "packageName": "dev.rustite.modules.calculator",
+              "versionCode": int(os.environ["MODULE_VERSION_CODE"]),
+              "signingCertificateSha256": os.environ["CERT_SHA256"]
+            }
+          }
+          with open("modules/dev.rustite.calculator/manifest.json", "w", encoding="utf-8") as output:
+            json.dump(data, output, indent=2)
+            output.write("\n")
+          PY
+      - name: Commit module artifact and manifest
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modules/dev.rustite.calculator
+          git commit -m "Publish Rustite Calculator module ${{ inputs.version }}"
+          git push origin HEAD:main
+      - name: Trigger Marketplace signing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sign-approved-modules.yml --ref main
