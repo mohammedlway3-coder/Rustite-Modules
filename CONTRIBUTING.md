@@ -2,9 +2,22 @@
 
 ## 1. Choose the module type
 
-Rustite Marketplace currently accepts Android APK modules. Each module must have a unique lowercase stable ID, such as `example.reader-tools`.
+Rustite Marketplace follows an **HTML-first rule**.
 
-For Android apps, submit the module's source project and build instructions for maintainer review. Approved APKs are built and signed by Rustite's central release workflow.
+A new module must be an HTML bundle (HTML, CSS, and JavaScript) hosted and executed inside Rustite's browser when all of the following are true:
+
+- Its complete packaged release is smaller than 3 MB (3,000,000 bytes).
+- It has lightweight CPU, memory, and background-work requirements.
+- Its functionality can be implemented safely within the browser runtime.
+- It does not require privileged Android APIs, persistent native background services, or other capabilities unavailable to browser modules.
+
+Use an HTML module even if an APK would also work. Examples include calculators, unit converters, note tools, simple games, text utilities, dashboards, and lightweight productivity tools.
+
+An Android APK is permitted when the module genuinely needs native Android capabilities, sustained background execution, hardware integration unavailable to the browser runtime, or substantial processing/resources that make browser execution unsuitable. The 3 MB threshold is a default decision rule, not a loophole: a small module that needs native capabilities may still be an APK, and a large but lightweight web experience should be reviewed rather than automatically treated as native.
+
+For HTML modules, submit a self-contained HTML bundle with a clear entry point. Keep dependencies bundled or use only explicitly approved remote resources. Declare required capabilities and network use. Modules must not attempt to escape the browser sandbox or access Rustite's private app data.
+
+**Runtime availability note:** Rustite's Marketplace currently has a verified metadata path for `web_component`, but its in-app restricted HTML module runtime is not yet enabled. Until that runtime is released, HTML modules can be reviewed and prepared but cannot be advertised as installable/launchable Marketplace modules. Do not submit an APK as a workaround for a module that falls under the HTML-first rule. The existing Calculator APK is a legacy proof-of-concept and is grandfathered; new simple modules should follow the HTML-first rule once the runtime is available.
 
 ## 2. Add a module folder
 
@@ -23,9 +36,10 @@ The manifest must follow [module.schema.json](module.schema.json). Required meta
 - component type and publisher display name
 - minimum Rustite version code and Android API
 - artifact relative path, exact byte size and SHA-256
-- Android package name, version code and signing-certificate SHA-256
+- For Android apps only: Android package name, version code and signing-certificate SHA-256
+- For HTML modules: a local HTML entry point inside the verified bundle
 
-The artifact path must remain inside your module's own `releases/` directory. The current release limit is 90 MB.
+The artifact path must remain inside your module's own `releases/` directory. The current release limit is 90 MB. HTML-first eligibility is assessed using the complete packaged artifact size.
 
 ## 3. Android signing policy
 
@@ -38,18 +52,20 @@ All Android Marketplace modules are signed by one Rustite-controlled Android sig
 - The Android signing certificate fingerprint in every published manifest must match the central Rustite certificate.
 - Keep each module's Android package name unique. The package name plus central certificate identifies its installed app/update lineage.
 
+HTML modules do not receive an Android APK signature. Their bundle hash is covered by the signed manifest and signed Marketplace index, and Rustite must verify the bundle before opening it in its restricted browser runtime.
+
 ## 4. Open a pull request
 
 Your PR should add or update only your module's folder and its source/build materials. Do not edit `index.json`, signing tools, workflows, schemas, or another publisher's module.
 
-Automated checks validate the manifest, paths, artifact existence, exact size and SHA-256. Maintainers review source, permissions, package identity, and build provenance before publishing.
+Automated checks validate the manifest, paths, artifact existence, exact size and SHA-256. Maintainers review source, permissions/capabilities, package identity where applicable, and build provenance before publishing.
 
-After approval, a trusted build workflow creates the APK using the central signing identity. The signed artifact is reviewed and merged, then the Marketplace workflow signs the manifest and rebuilds the signed index. Rustite discovers the module on the next Marketplace refresh.
+After approval, a trusted workflow signs the manifest and rebuilds the signed index. Rustite discovers the module on the next Marketplace refresh.
 
 ## 5. Publish updates
 
-Use the same Android package name and central signing identity for every update to a module. Increase the Android version code and semantic version, add a new version folder, update the manifest, and retain previous release files.
+Keep the same module ID and component type for updates. Increase the semantic version, add a new version folder, update the manifest, and retain previous release files. Android modules must also keep the same Android package name and central signing identity and increase the Android version code.
 
 ## Safety
 
-Modules are third-party software. A valid signature establishes approved provenance and file integrity, not that an app is harmless. Review requested permissions and publisher information before installing.
+Modules are third-party software. A valid signature establishes approved provenance and file integrity, not that a module is harmless. HTML modules must run in Rustite's restricted browser context, with no access to app-private files or native bridges unless a narrowly scoped capability is explicitly reviewed and granted. Review requested permissions, capabilities, network access, and publisher information before installing.
