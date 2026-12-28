@@ -67,9 +67,9 @@ jobs:
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Restore dedicated module signing key
+      - name: Restore shared Rustite Android module signing key
         env:
-          SIGNING_JSON: ${{ secrets.RUSTITE_CALCULATOR_SIGNING_JSON }}
+          SIGNING_JSON: ${{ secrets.RUSTITE_ANDROID_MODULE_SIGNING_JSON }}
         run: |
           set -euo pipefail
           test -n "$SIGNING_JSON"
@@ -78,8 +78,8 @@ jobs:
           data = json.loads(os.environ["SIGNING_JSON"])
           required = ["keystoreBase64", "storePassword", "keyAlias", "keyPassword"]
           if any(not data.get(key) for key in required):
-              raise SystemExit("Calculator signing secret is incomplete.")
-          path = os.path.join(os.environ["RUNNER_TEMP"], "calculator-release.jks")
+              raise SystemExit("Shared Android module signing secret is incomplete.")
+          path = os.path.join(os.environ["RUNNER_TEMP"], "rustite-android-modules.jks")
           with open(path, "wb") as output:
               output.write(base64.b64decode(data["keystoreBase64"], validate=True))
           with open(os.environ["GITHUB_ENV"], "a") as env:
