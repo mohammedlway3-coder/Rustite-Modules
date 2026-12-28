@@ -1,9 +1,15 @@
 {
   "schemaVersion": 1,
-  "components": [],
+  "components": [
+    {
+      "id": "dev.rustite.calculator",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.calculator/manifest.json",
+      "manifestSha256": "4cb13a302cb2f1a3073d2ce0d43872ecce80ade6505aaae71a13601025a43a48"
+    }
+  ],
   "signature": {
     "algorithm": "Ed25519",
     "keyId": "rustite-marketplace-2026-12",
-    "value": "y9kMBFHDUTFEqiARlvIpy1SWWaJaOca2gwEDz938EACohomLpp4NCs2kwNXUF/OGmhbrfkZUtcF2fXuGeoHgAQ=="
+    "value": "2xcQQIzJnRmqwp6tJ0vmtFdLQqx0UvVtvM/a2vIABOGCzFV/lJw2+FnrlfEju98OjMJdj2zFizvhAPeCb1ozCA=="
   }
 }
