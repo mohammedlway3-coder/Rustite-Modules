@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.rustite.calculator",
+  "name": "Rustite Calculator",
+  "version": "1.0.0",
+  "description": "A lightweight offline calculator with parentheses, decimals, percentages, and standard operator precedence.",
+  "license": "GPL-3.0-only",
+  "componentType": "android_app",
+  "publisher": {
+    "displayName": "Rustite"
+  },
+  "compatibility": {
+    "minRustiteVersionCode": 22,
+    "minAndroidApi": 26
+  },
+  "artifacts": {
+    "full": {
+      "path": "releases/1.0.0/calculator-1.0.0.apk",
+      "sizeBytes": 628517,
+      "sha256": "2022270505ba78282dfe3b3e370dcf174920ce7c45945e3ef518c52458e80641"
+    }
+  },
+  "android": {
+    "packageName": "dev.rustite.modules.calculator",
+    "versionCode": 1,
+    "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  }
+}
