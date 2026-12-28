@@ -17,10 +17,10 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(System.getenv("MODULE_KEYSTORE_PATH") ?: "missing.jks")
-            storePassword = System.getenv("MODULE_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("MODULE_KEY_ALIAS")
-            keyPassword = System.getenv("MODULE_KEY_PASSWORD")
+            storeFile = file(System.getenv("RUSTITE_ANDROID_KEYSTORE_PATH") ?: "missing.jks")
+            storePassword = System.getenv("RUSTITE_ANDROID_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("RUSTITE_ANDROID_KEY_ALIAS")
+            keyPassword = System.getenv("RUSTITE_ANDROID_KEY_PASSWORD")
         }
     }
 
