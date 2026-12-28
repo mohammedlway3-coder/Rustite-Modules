@@ -160,3 +160,122 @@ Pull requests are validated automatically. Maintainers review submissions and th
 - Do not use `eval()`, inject untrusted HTML, or load scripts from unknown third-party hosts. Treat all external data as untrusted.
 
 The repository-level GPL-3.0 license covers the repository's own infrastructure and documentation where applicable. Each submitted module must declare its own license in its manifest; publishers are responsible for having the rights to distribute that module.
+
+
+## Android APK example
+
+Use an Android APK only when the module genuinely needs native Android functionality that the HTML sandbox does not provide. For example, this minimal Kotlin module demonstrates a native screen with a button and a counter. It is an educational starter project, not a complete Marketplace submission; the module manifest, signing, package metadata, and release artifact must still follow the repository's current schema and validation rules.
+
+### Minimal project layout
+
+```text
+native-counter/
+  app/
+    build.gradle.kts
+    src/main/
+      AndroidManifest.xml
+      java/dev/example/nativecounter/MainActivity.kt
+```
+
+### `app/src/main/java/dev/example/nativecounter/MainActivity.kt`
+
+```kotlin
+package dev.example.nativecounter
+
+import android.app.Activity
+import android.os.Bundle
+import android.view.Gravity
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
+
+class MainActivity : Activity() {
+    private var count = 0
+    private lateinit var countLabel: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        countLabel = TextView(this).apply {
+            textSize = 32f
+            gravity = Gravity.CENTER
+            text = count.toString()
+        }
+
+        val incrementButton = Button(this).apply {
+            text = "Add one"
+            setOnClickListener {
+                count += 1
+                countLabel.text = count.toString()
+            }
+        }
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(24, 24, 24, 24)
+            addView(
+                countLabel,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+            addView(
+                incrementButton,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+        }
+
+        setContentView(layout)
+    }
+}
+```
+
+### `app/src/main/AndroidManifest.xml`
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:label="Native Counter"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+```
+
+### `app/build.gradle.kts`
+
+```kotlin
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "dev.example.nativecounter"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "dev.example.nativecounter"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+    }
+}
+```
+
+This sample needs no special permissions. Do not add permissions just in case: request only the minimum permissions a real native feature requires, document why they are needed, and never include signing keys in the module source or pull request. Build and sign the APK through the repository's approved release workflow.
+
+**Choosing the format:** if this counter were a real Marketplace module, it should be HTML, not an APK. Use this native example as a starting point only when the feature truly requires Android APIs or native services.
