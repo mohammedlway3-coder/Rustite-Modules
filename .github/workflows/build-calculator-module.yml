@@ -83,10 +83,10 @@ jobs:
           with open(path, "wb") as output:
               output.write(base64.b64decode(data["keystoreBase64"], validate=True))
           with open(os.environ["GITHUB_ENV"], "a") as env:
-              env.write(f"MODULE_KEYSTORE_PATH={path}\n")
-              env.write(f"MODULE_KEYSTORE_PASSWORD={data['storePassword']}\n")
-              env.write(f"MODULE_KEY_ALIAS={data['keyAlias']}\n")
-              env.write(f"MODULE_KEY_PASSWORD={data['keyPassword']}\n")
+              env.write(f"RUSTITE_ANDROID_KEYSTORE_PATH={path}\n")
+              env.write(f"RUSTITE_ANDROID_KEYSTORE_PASSWORD={data['storePassword']}\n")
+              env.write(f"RUSTITE_ANDROID_KEY_ALIAS={data['keyAlias']}\n")
+              env.write(f"RUSTITE_ANDROID_KEY_PASSWORD={data['keyPassword']}\n")
           PY
       - name: Build signed calculator APK
         working-directory: module-sources/calculator
@@ -116,7 +116,7 @@ jobs:
           cp "$APK" "$DEST/calculator-$VERSION.apk"
           SIZE="$(stat -c%s "$DEST/calculator-$VERSION.apk")"
           SHA="$(sha256sum "$DEST/calculator-$VERSION.apk" | cut -d' ' -f1)"
-          CERT="$(keytool -list -v -keystore "$MODULE_KEYSTORE_PATH" -storepass "$MODULE_KEYSTORE_PASSWORD" -alias "$MODULE_KEY_ALIAS" | awk -F': ' '/SHA256:/{gsub(":", "", $2); print tolower($2); exit}')"
+          CERT="$(keytool -list -v -keystore "$RUSTITE_ANDROID_KEYSTORE_PATH" -storepass "$RUSTITE_ANDROID_KEYSTORE_PASSWORD" -alias "$RUSTITE_ANDROID_KEY_ALIAS" | awk -F': ' '/SHA256:/{gsub(":", "", $2); print tolower($2); exit}')"
           test "${#CERT}" -eq 64
           export ARTIFACT_SIZE="$SIZE" ARTIFACT_SHA256="$SHA" CERT_SHA256="$CERT"
           python3 - <<'PY'
