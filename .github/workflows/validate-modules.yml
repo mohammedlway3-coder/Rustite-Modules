@@ -9,12 +9,20 @@ on:
       - "module-sources/calculator/**"
       - ".github/workflows/build-calculator-module.yml"
       - "module.schema.json"
+      - "index.schema.json"
+      - "publisher-public-key.txt"
+      - "tools/**"
+      - ".github/workflows/sign-approved-modules.yml"
       - ".github/workflows/validate-modules.yml"
   push:
     branches: [main]
     paths:
       - "modules/**"
       - "module.schema.json"
+      - "index.schema.json"
+      - "publisher-public-key.txt"
+      - "tools/**"
+      - ".github/workflows/sign-approved-modules.yml"
 
 permissions:
   contents: read
