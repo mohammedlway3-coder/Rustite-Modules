@@ -6,12 +6,10 @@ on:
       version:
         description: Semantic module version
         required: true
-        default: "1.0.0"
         type: string
       version_code:
         description: Android version code
         required: true
-        default: "1"
         type: string
   pull_request:
     paths:
@@ -67,6 +65,30 @@ jobs:
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Require a newer module version
+        env:
+          MODULE_VERSION: ${{ inputs.version }}
+          MODULE_VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+
+          with open("modules/dev.rustite.calculator/manifest.json", encoding="utf-8") as source:
+              current = json.load(source)
+          requested = os.environ["MODULE_VERSION"]
+          requested_code = int(os.environ["MODULE_VERSION_CODE"])
+          pattern = re.compile(r"^([0-9]+)\\.([0-9]+)\\.([0-9]+)(?:[-+][A-Za-z0-9.-]+)?$")
+          old_match = pattern.fullmatch(current["version"])
+          new_match = pattern.fullmatch(requested)
+          if not new_match:
+              raise SystemExit("Invalid semantic module version.")
+          if not old_match or tuple(map(int, new_match.groups())) <= tuple(map(int, old_match.groups())):
+              raise SystemExit("The module version must be greater than the currently published version.")
+          if requested_code <= int(current["android"]["versionCode"]):
+              raise SystemExit("Android version code must be greater than the currently published version code.")
+          PY
       - name: Test calculator arithmetic
         working-directory: module-sources/calculator
         run: gradle :app:testDebugUnitTest --no-daemon
@@ -138,7 +160,8 @@ jobs:
             "artifacts": {"full": {
               "path": f"releases/{version}/calculator-{version}.apk",
               "sizeBytes": int(os.environ["ARTIFACT_SIZE"]),
-              "sha256": os.environ["ARTIFACT_SHA256"]
+              "sha256": os.environ["ARTIFACT_SHA256"],
+              "url": f"https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.calculator/releases/{version}/calculator-{version}.apk"
             }},
             "android": {
               "packageName": "dev.rustite.modules.calculator",
