@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "modules/**"
+      - "tools/**"
       - ".github/workflows/sign-approved-modules.yml"
 
 permissions:

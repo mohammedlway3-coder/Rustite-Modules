@@ -134,10 +134,10 @@ def validate_all(modules_dir: Path = MODULES):
             fail(f"{module_id}: invalid artifact sha256")
         if hashlib.sha256(artifact.read_bytes()).hexdigest() != declared_sha.lower():
             fail(f"{module_id}: artifact SHA-256 mismatch")
-        if "url" in full:
-            expected = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/modules/{module_id}/{rel.as_posix()}"
-            if full["url"] != expected:
-                fail(f"{module_id}: artifacts.full.url must equal {expected}")
+        expected_url = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/modules/{module_id}/{rel.as_posix()}"
+        artifact_url = full.get("url")
+        if not isinstance(artifact_url, str) or artifact_url != expected_url:
+            fail(f"{module_id}: artifacts.full.url must equal {expected_url}")
         if "signature" in data:
             sig = data["signature"]
             if not isinstance(sig, dict) or set(sig) != {"algorithm", "keyId", "value"}:
