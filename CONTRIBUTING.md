@@ -36,6 +36,7 @@ For current submissions, the manifest must follow [module.schema.json](module.sc
 - component type and publisher display name
 - minimum Rustite version code and Android API
 - artifact relative path, exact byte size and SHA-256
+- canonical HTTPS artifact URL under this repository's `raw.githubusercontent.com/.../modules/<module-id>/releases/<version>/` path
 - For Android apps only: Android package name, version code and signing-certificate SHA-256
 - A future HTML manifest schema will define a local HTML entry point inside the verified bundle; this field is not accepted by the current validator
 
