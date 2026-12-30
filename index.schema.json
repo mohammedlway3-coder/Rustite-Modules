@@ -25,7 +25,7 @@
       "properties": {
         "algorithm": { "const": "Ed25519" },
         "keyId": { "const": "rustite-marketplace-2026-12" },
-        "value": { "type": "string", "contentEncoding": "base64" }
+        "value": { "type": "string", "contentEncoding": "base64", "minLength": 88, "maxLength": 88 }
       }
     }
   }

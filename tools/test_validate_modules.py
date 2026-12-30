@@ -100,5 +100,19 @@ class ValidateModulesTests(unittest.TestCase):
             vm.validate_all(self.modules)
 
 
+    def test_module_schema_allows_signed_manifests(self):
+        schema = json.loads((vm.ROOT / "module.schema.json").read_text(encoding="utf-8"))
+        signature = schema["properties"]["signature"]
+        self.assertEqual(signature["type"], "object")
+        self.assertEqual(set(signature["required"]), {"algorithm", "keyId", "value"})
+        self.assertEqual(signature["properties"]["algorithm"]["const"], "Ed25519")
+        self.assertEqual(signature["properties"]["keyId"]["const"], vm.EXPECTED_KEY_ID)
+        self.assertEqual(signature["properties"]["value"]["contentEncoding"], "base64")
+        index_schema = json.loads((vm.ROOT / "index.schema.json").read_text(encoding="utf-8"))
+        index_signature = index_schema["properties"]["signature"]
+        self.assertEqual(index_signature["properties"]["value"]["minLength"], 88)
+        self.assertEqual(index_signature["properties"]["value"]["maxLength"], 88)
+
+
 if __name__ == "__main__":
     unittest.main()

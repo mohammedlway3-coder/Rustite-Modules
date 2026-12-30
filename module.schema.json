@@ -29,12 +29,16 @@
       "properties": {
         "full": {
           "type": "object", "additionalProperties": false,
-          "required": ["path", "sizeBytes", "sha256"],
+          "required": ["path", "sizeBytes", "sha256", "url"],
           "properties": {
             "path": { "type": "string", "pattern": "^releases/[0-9]+\\.[0-9]+\\.[0-9]+[^/]*/[A-Za-z0-9._-]+$" },
             "sizeBytes": { "type": "integer", "minimum": 1, "maximum": 90000000 },
             "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
-            "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://raw\\.githubusercontent\\.com/mohammedlway3-coder/Rustite-Modules/main/modules/.+/releases/.+/.+$"
+            }
           }
         }
       }
@@ -46,6 +50,16 @@
         "packageName": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$" },
         "versionCode": { "type": "integer", "minimum": 1 },
         "signingCertificateSha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "keyId", "value"],
+      "properties": {
+        "algorithm": { "const": "Ed25519" },
+        "keyId": { "const": "rustite-marketplace-2026-12" },
+        "value": { "type": "string", "contentEncoding": "base64", "minLength": 88, "maxLength": 88 }
       }
     }
   }
