@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Unit tests for tools/validate_modules.py security and schema guards."""
+import base64
 import hashlib
 import json
 import os
@@ -80,7 +81,6 @@ class ValidateModulesTests(unittest.TestCase):
             vm.validate_all(self.modules)
 
     def test_rejects_short_signature(self):
-        import base64
         write_module(self.modules, "dev.example.badsig", signature={
             "algorithm": "Ed25519", "keyId": vm.EXPECTED_KEY_ID,
             "value": base64.b64encode(b"short").decode("ascii"),
@@ -99,7 +99,6 @@ class ValidateModulesTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             vm.validate_all(self.modules)
 
-
     def test_module_schema_allows_signed_manifests(self):
         schema = json.loads((vm.ROOT / "module.schema.json").read_text(encoding="utf-8"))
         signature = schema["properties"]["signature"]
@@ -112,6 +111,13 @@ class ValidateModulesTests(unittest.TestCase):
         index_signature = index_schema["properties"]["signature"]
         self.assertEqual(index_signature["properties"]["value"]["minLength"], 88)
         self.assertEqual(index_signature["properties"]["value"]["maxLength"], 88)
+
+    def test_publisher_public_key_is_valid_base64_with_real_newline(self):
+        exported = (vm.ROOT / "publisher-public-key.txt").read_text(encoding="ascii")
+        self.assertTrue(exported.endswith("\n"))
+        self.assertFalse(exported.endswith("\\n"))
+        decoded = base64.b64decode(exported.strip(), validate=True)
+        self.assertEqual(len(decoded), 44)
 
 
 if __name__ == "__main__":
