@@ -42,9 +42,9 @@ jobs:
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Compile calculator debug APK
+      - name: Test calculator and compile debug APK
         working-directory: module-sources/calculator
-        run: gradle :app:assembleDebug --no-daemon
+        run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon
 
   build:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -67,6 +67,9 @@ jobs:
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Test calculator arithmetic
+        working-directory: module-sources/calculator
+        run: gradle :app:testDebugUnitTest --no-daemon
       - name: Restore shared Rustite Android module signing key
         env:
           SIGNING_JSON: ${{ secrets.RUSTITE_ANDROID_MODULE_SIGNING_JSON }}
