@@ -27,7 +27,7 @@ The index is generated and signed by the repository maintainer workflow. Contrib
 
 ## Publishing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Every module needs a unique stable ID, valid manifest, versioned release artifact, exact size and SHA-256, compatibility declarations, and publisher identity.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Every module needs a unique stable ID, valid manifest, versioned release artifact, canonical raw-content download URL, exact size and SHA-256, compatibility declarations, and publisher identity.
 
 Pull requests are validated automatically. Maintainers review submissions and the protected signing workflow adds trusted signatures after merge.
 
