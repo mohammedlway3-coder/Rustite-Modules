@@ -35,7 +35,7 @@ Pull requests are validated automatically. Maintainers review submissions and th
 
 - Never submit private keys, passwords, access tokens, or personal data.
 - Do not add unrelated application source code or modify another publisher's module.
-- Rustite verifies signed metadata and artifact hashes before opening a web bundle in its restricted runtime or handing an APK to Android's installer.
+- Rustite currently verifies signed metadata and artifact hashes before handing Android APK modules to Android's installer. HTML bundle execution is not enabled yet.
 - A valid signature proves approved provenance and integrity, not that software is harmless. Review permissions and publisher details before installing.
 
 The repository-level GPL-3.0 license covers the repository's own infrastructure and documentation where applicable. Each submitted module must declare its own license in its manifest; publishers are responsible for having the rights to distribute that module.
