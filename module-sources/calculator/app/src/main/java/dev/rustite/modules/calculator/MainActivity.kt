@@ -10,6 +10,7 @@ import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import java.math.BigDecimal
+import java.math.MathContext
 
 class MainActivity : Activity() {
     private val expression = StringBuilder()
@@ -111,68 +112,66 @@ class MainActivity : Activity() {
         display.text = expression.toString().ifEmpty { "0" }
     }
 
-    private fun format(value: Double): String {
-        if (!value.isFinite()) throw ArithmeticException("Non-finite result")
-        if (value == 0.0) return "0"
-        return BigDecimal.valueOf(value).stripTrailingZeros().toPlainString()
+    private fun format(value: BigDecimal): String {
+        if (value.compareTo(BigDecimal.ZERO) == 0) return "0"
+        return value.stripTrailingZeros().toPlainString()
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
-    private class ExpressionParser(source: String) {
+    internal class ExpressionParser(source: String) {
         private val input = source
             .replace("×", "*")
             .replace("÷", "/")
             .replace("−", "-")
         private var position = 0
 
-        fun parse(): Double {
+        fun parse(): BigDecimal {
             val result = expression()
             skipSpaces()
             if (position != input.length) error("Unexpected character")
-            if (!result.isFinite()) error("Invalid result")
             return result
         }
 
-        private fun expression(): Double {
+        private fun expression(): BigDecimal {
             var value = term()
             while (true) {
                 skipSpaces()
                 value = when {
-                    take('+') -> value + term()
-                    take('-') -> value - term()
+                    take('+') -> value.add(term())
+                    take('-') -> value.subtract(term())
                     else -> return value
                 }
             }
         }
 
-        private fun term(): Double {
+        private fun term(): BigDecimal {
             var value = unary()
             while (true) {
                 skipSpaces()
                 value = when {
-                    take('*') -> value * unary()
+                    take('*') -> value.multiply(unary())
                     take('/') -> {
                         val divisor = unary()
-                        if (divisor == 0.0) error("Division by zero")
-                        value / divisor
+                        if (divisor.compareTo(BigDecimal.ZERO) == 0) error("Division by zero")
+                        value.divide(divisor, MathContext.DECIMAL128)
                     }
                     else -> return value
                 }
             }
         }
 
-        private fun unary(): Double {
+        private fun unary(): BigDecimal {
             skipSpaces()
             if (take('+')) return unary()
-            if (take('-')) return -unary()
+            if (take('-')) return unary().negate()
             var value = primary()
             skipSpaces()
-            if (take('%')) value /= 100.0
+            if (take('%')) value = value.divide(BigDecimal("100"), MathContext.DECIMAL128)
             return value
         }
 
-        private fun primary(): Double {
+        private fun primary(): BigDecimal {
             skipSpaces()
             if (take('(')) {
                 val value = expression()
@@ -196,7 +195,7 @@ class MainActivity : Activity() {
             if (start == position || input.substring(start, position) == ".") {
                 error("Number expected")
             }
-            return input.substring(start, position).toDouble()
+            return BigDecimal(input.substring(start, position))
         }
 
         private fun take(char: Char): Boolean {
