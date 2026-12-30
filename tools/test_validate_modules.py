@@ -68,6 +68,15 @@ class ValidateModulesTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             vm.validate_all(self.modules)
 
+    def test_rejects_short_signature(self):
+        import base64
+        write_module(self.modules, "dev.example.badsig", signature={
+            "algorithm": "Ed25519", "keyId": vm.EXPECTED_KEY_ID,
+            "value": base64.b64encode(b"short").decode("ascii"),
+        })
+        with self.assertRaises(SystemExit):
+            vm.validate_all(self.modules)
+
     def test_rejects_symlink_inside_module(self):
         folder, _ = write_module(self.modules, "dev.example.link")
         outside = self.modules.parent / "secret.txt"
