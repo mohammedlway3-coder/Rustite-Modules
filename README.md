@@ -39,3 +39,7 @@ Pull requests are validated automatically. Maintainers review submissions and th
 - A valid signature proves approved provenance and integrity, not that software is harmless. Review permissions and publisher details before installing.
 
 The repository-level GPL-3.0 license covers the repository's own infrastructure and documentation where applicable. Each submitted module must declare its own license in its manifest; publishers are responsible for having the rights to distribute that module.
+
+## Module submission validation
+
+Module manifests are checked by `tools/validate_modules.py` before publication. Validation rejects symlinks, unexpected schema fields, non-integer numeric values, duplicate Android package names, non-canonical artifact paths or URLs, artifact checksum mismatches, and malformed Ed25519 signature metadata. Run the regression suite with `python tools/test_validate_modules.py` before submitting changes.
