@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sign module manifests and produce the signed Rustite Marketplace index."""
-import base64, hashlib, json, os
+import base64\nimport hashlib\nimport json\nimport os
 from pathlib import Path
 from cryptography.hazmat.primitives import serialization
 
@@ -34,7 +34,7 @@ def main():
         if not artifact.is_relative_to(folder.resolve()) or not artifact.is_file():
             raise SystemExit(f"Invalid artifact path for {folder.name}")
         full["url"] = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/modules/{folder.name}/{rel.as_posix()}"
-        sign(data, key)
+        sign_and_verify(data, key)
         manifest_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         raw = manifest_path.read_bytes()
         entries.append({
@@ -42,7 +42,7 @@ def main():
             "manifestUrl": f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/modules/{folder.name}/manifest.json",
             "manifestSha256": hashlib.sha256(raw).hexdigest(),
         })
-    index = sign({"schemaVersion": 1, "components": entries}, key)
+    index = sign_and_verify({"schemaVersion": 1, "components": entries}, key)
     (ROOT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Signed {len(entries)} module manifest(s) and generated index.json")
 
