@@ -20,8 +20,12 @@ def write_module(root, module_id, payload=b"APKDATA", **overrides):
         "version": "1.0.0", "description": "A test module.", "license": "GPL-3.0-only",
         "componentType": "android_app", "publisher": {"displayName": "Test"},
         "compatibility": {"minRustiteVersionCode": 22, "minAndroidApi": 26},
-        "artifacts": {"full": {"path": rel.as_posix(), "sizeBytes": len(payload),
-                               "sha256": hashlib.sha256(payload).hexdigest()}},
+        "artifacts": {"full": {
+            "path": rel.as_posix(),
+            "sizeBytes": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+            "url": f"https://raw.githubusercontent.com/{vm.OWNER}/{vm.REPO}/{vm.BRANCH}/modules/{module_id}/{rel.as_posix()}",
+        }},
         "android": {"packageName": f"dev.test.{module_id.split('.')[-1]}",
                     "versionCode": 1, "signingCertificateSha256": "a" * 64},
     }
@@ -64,6 +68,13 @@ class ValidateModulesTests(unittest.TestCase):
     def test_rejects_untrusted_artifact_url(self):
         folder, manifest = write_module(self.modules, "dev.example.badurl")
         manifest["artifacts"]["full"]["url"] = "https://evil.example/app.apk"
+        (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            vm.validate_all(self.modules)
+
+    def test_rejects_missing_artifact_url(self):
+        folder, manifest = write_module(self.modules, "dev.example.nourl")
+        del manifest["artifacts"]["full"]["url"]
         (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
         with self.assertRaises(SystemExit):
             vm.validate_all(self.modules)
