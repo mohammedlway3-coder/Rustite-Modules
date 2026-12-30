@@ -4,15 +4,15 @@ The community module repository for the [Rustite browser](https://github.com/moh
 
 Third-party developers contribute modules by opening pull requests here. After review and merge, Rustite discovers them when the Marketplace is refreshed and downloads only the selected module's release files from this repository.
 
-## HTML-first policy
+## HTML-first policy (rollout pending)
 
-Small, lightweight modules should run as HTML, CSS, and JavaScript inside Rustite rather than being shipped as separate Android apps.
+Small, lightweight modules are intended to run as HTML, CSS, and JavaScript inside Rustite rather than being shipped as separate Android apps.
 
-A new module must use the HTML format when its complete packaged release is under **3 MB (3,000,000 bytes)**, has lightweight processing and memory needs, and can operate safely in the browser sandbox without privileged Android APIs or native background services.
+The intended rule is to use HTML for modules under **3 MB (3,000,000 bytes)** that have lightweight processing and memory needs and can operate safely in the browser sandbox without privileged Android APIs or native background services. Android APKs are reserved for genuine native requirements or workloads unsuitable for the browser runtime.
 
-Android APKs are reserved for modules with a genuine native Android requirement or workloads that are unsuitable for the browser runtime. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full decision rule and the current runtime-availability limitation.
+**Current submission limitation:** the published `module.schema.json` and `tools/validate_modules.py` currently accept only `android_app` manifests. Rustite's restricted HTML runtime is also not enabled. HTML modules therefore cannot currently pass repository validation or be published as launchable Marketplace modules. The HTML-first rule becomes enforceable when the matching schema, validator, and runtime are released together. Do not submit an APK as a workaround for a lightweight HTML module; keep it in development until that support lands.
 
-The existing Calculator APK is a grandfathered proof-of-concept. New simple modules should use HTML once Rustite's restricted HTML module runtime is released.
+The existing Calculator APK is a grandfathered proof-of-concept. See [CONTRIBUTING.md](CONTRIBUTING.md) for the current submission contract.
 
 ## Layout
 
@@ -27,7 +27,7 @@ The index is generated and signed by the repository maintainer workflow. Contrib
 
 ## Publishing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Every module needs a unique stable ID, valid manifest, versioned release artifact, exact size and SHA-256, compatibility declarations, and publisher identity.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Every module needs a unique stable ID, valid manifest, versioned release artifact, canonical raw-content download URL, exact size and SHA-256, compatibility declarations, and publisher identity.
 
 Pull requests are validated automatically. Maintainers review submissions and the protected signing workflow adds trusted signatures after merge.
 
@@ -35,7 +35,7 @@ Pull requests are validated automatically. Maintainers review submissions and th
 
 - Never submit private keys, passwords, access tokens, or personal data.
 - Do not add unrelated application source code or modify another publisher's module.
-- Rustite verifies signed metadata and artifact hashes before opening a web bundle in its restricted runtime or handing an APK to Android's installer.
+- Rustite currently verifies signed metadata and artifact hashes before handing Android APK modules to Android's installer. HTML bundle execution is not enabled yet.
 - A valid signature proves approved provenance and integrity, not that software is harmless. Review permissions and publisher details before installing.
 
 The repository-level GPL-3.0 license covers the repository's own infrastructure and documentation where applicable. Each submitted module must declare its own license in its manifest; publishers are responsible for having the rights to distribute that module.
