@@ -47,7 +47,7 @@ jobs:
               serialization.PublicFormat.SubjectPublicKeyInfo,
           )
           Path("publisher-public-key.txt").write_text(
-              base64.b64encode(public).decode("ascii") + "\\n", encoding="ascii"
+              base64.b64encode(public).decode("ascii") + "\n", encoding="ascii"
           )
           PY
       - name: Commit signed metadata
