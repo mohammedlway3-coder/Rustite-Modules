@@ -3,7 +3,6 @@ package dev.rustite.modules.calculator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.math.BigDecimal
 
 class ExpressionParserTest {
     private fun evaluate(source: String): String =
