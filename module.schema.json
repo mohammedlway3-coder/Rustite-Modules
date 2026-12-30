@@ -47,6 +47,16 @@
         "versionCode": { "type": "integer", "minimum": 1 },
         "signingCertificateSha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
       }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "keyId", "value"],
+      "properties": {
+        "algorithm": { "const": "Ed25519" },
+        "keyId": { "const": "rustite-marketplace-2026-12" },
+        "value": { "type": "string", "contentEncoding": "base64", "minLength": 88, "maxLength": 88 }
+      }
     }
   }
 }
