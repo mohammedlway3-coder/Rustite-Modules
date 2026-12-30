@@ -88,6 +88,10 @@ class ValidateModulesTests(unittest.TestCase):
         self.assertEqual(signature["properties"]["algorithm"]["const"], "Ed25519")
         self.assertEqual(signature["properties"]["keyId"]["const"], vm.EXPECTED_KEY_ID)
         self.assertEqual(signature["properties"]["value"]["contentEncoding"], "base64")
+        index_schema = json.loads((vm.ROOT / "index.schema.json").read_text(encoding="utf-8"))
+        index_signature = index_schema["properties"]["signature"]
+        self.assertEqual(index_signature["properties"]["value"]["minLength"], 88)
+        self.assertEqual(index_signature["properties"]["value"]["maxLength"], 88)
 
 
 if __name__ == "__main__":
