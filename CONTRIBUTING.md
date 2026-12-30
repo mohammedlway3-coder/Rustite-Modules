@@ -17,7 +17,7 @@ An Android APK is permitted when the module genuinely needs native Android capab
 
 For HTML modules, submit a self-contained HTML bundle with a clear entry point. Keep dependencies bundled or use only explicitly approved remote resources. Declare required capabilities and network use. Modules must not attempt to escape the browser sandbox or access Rustite's private app data.
 
-**Runtime availability note:** Rustite's Marketplace currently has a verified metadata path for `web_component`, but its in-app restricted HTML module runtime is not yet enabled. Until that runtime is released, HTML modules can be reviewed and prepared but cannot be advertised as installable/launchable Marketplace modules. Do not submit an APK as a workaround for a module that falls under the HTML-first rule. The existing Calculator APK is a legacy proof-of-concept and is grandfathered; new simple modules should follow the HTML-first rule once the runtime is available.
+**Current schema and runtime limitation:** Rustite's Marketplace UI can recognize `web_component` metadata, but this repository's current `module.schema.json` and `tools/validate_modules.py` accept only `android_app` manifests, and the in-app restricted HTML runtime is not enabled. An HTML submission therefore cannot currently pass repository CI or be published as a launchable Marketplace module. The HTML-first policy is the intended future rule; it becomes enforceable only when the schema, validator, signed-bundle pipeline, and Rustite runtime are released together. Do not submit an APK as a workaround for a lightweight HTML module. Keep it in development until HTML submissions are explicitly enabled. The existing Calculator APK is a grandfathered legacy proof-of-concept.
 
 ## 2. Add a module folder
 
@@ -31,13 +31,13 @@ modules/<publisher>.<module-name>/
       <artifact-file>
 ```
 
-The manifest must follow [module.schema.json](module.schema.json). Required metadata includes:
+For current submissions, the manifest must follow [module.schema.json](module.schema.json), which currently defines Android APK modules only. Required metadata includes:
 - schema version, ID, name, semantic version and description
 - component type and publisher display name
 - minimum Rustite version code and Android API
 - artifact relative path, exact byte size and SHA-256
 - For Android apps only: Android package name, version code and signing-certificate SHA-256
-- For HTML modules: a local HTML entry point inside the verified bundle
+- A future HTML manifest schema will define a local HTML entry point inside the verified bundle; this field is not accepted by the current validator
 
 The artifact path must remain inside your module's own `releases/` directory. The current release limit is 90 MB. HTML-first eligibility is assessed using the complete packaged artifact size.
 
