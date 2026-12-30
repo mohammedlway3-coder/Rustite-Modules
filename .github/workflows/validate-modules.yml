@@ -9,12 +9,14 @@ on:
       - "module-sources/calculator/**"
       - ".github/workflows/build-calculator-module.yml"
       - "module.schema.json"
+      - "tools/**"
       - ".github/workflows/validate-modules.yml"
   push:
     branches: [main]
     paths:
       - "modules/**"
       - "module.schema.json"
+      - "tools/**"
 
 permissions:
   contents: read
