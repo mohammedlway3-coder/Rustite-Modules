@@ -8,4 +8,4 @@ android {
  buildTypes { getByName("release") { signingConfig = signingConfigs.getByName("release"); isMinifyEnabled = false } }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
-dependencies {  }
+dependencies { implementation("androidx.core:core:1.15.0") }
