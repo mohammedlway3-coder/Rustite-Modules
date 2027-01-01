@@ -4,6 +4,8 @@ import base64
 import hashlib
 import json
 import re
+import stat
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +22,7 @@ EXPECTED_KEY_ID = "rustite-marketplace-2026-12"
 MAX_ARTIFACT = 90_000_000
 TOP_KEYS = {"schemaVersion", "id", "name", "version", "description", "license",
             "componentType", "publisher", "compatibility", "artifacts", "android", "signature"}
-REQUIRED_TOP_KEYS = TOP_KEYS - {"signature"}
+REQUIRED_TOP_KEYS = TOP_KEYS - {"signature", "android"}
 
 
 def fail(message):
@@ -70,8 +72,13 @@ def validate_all(modules_dir: Path = MODULES):
             fail(f"{module_id}: missing fields: {', '.join(missing)}")
         if not strict_int(data["schemaVersion"]) or data["schemaVersion"] != 1:
             fail(f"{module_id}: unsupported schemaVersion")
-        if data["componentType"] != "android_app":
+        component_type = data["componentType"]
+        if component_type not in {"android_app", "web_component"}:
             fail(f"{module_id}: unsupported component type")
+        if component_type == "android_app" and "android" not in data:
+            fail(f"{module_id}: android metadata is required for android_app")
+        if component_type == "web_component" and "android" in data:
+            fail(f"{module_id}: web_component must not contain Android APK metadata")
         if not isinstance(data["version"], str) or not VERSION_RE.fullmatch(data["version"]):
             fail(f"{module_id}: invalid semantic version")
         for key, limit in (("name", 80), ("description", 500), ("license", 80)):
@@ -91,20 +98,21 @@ def validate_all(modules_dir: Path = MODULES):
             fail(f"{module_id}: invalid minRustiteVersionCode")
         if not strict_int(compatibility["minAndroidApi"]) or compatibility["minAndroidApi"] < 23:
             fail(f"{module_id}: invalid minAndroidApi")
-        android = data["android"]
-        if not isinstance(android, dict) or set(android) != {"packageName", "versionCode", "signingCertificateSha256"}:
-            fail(f"{module_id}: android must contain only packageName, versionCode, and signingCertificateSha256")
-        package = android["packageName"]
-        if not isinstance(package, str) or not PACKAGE_RE.fullmatch(package):
-            fail(f"{module_id}: invalid Android package name")
-        if package in seen_packages:
-            fail(f"{module_id}: duplicate Android package name '{package}' (already used by {seen_packages[package]})")
-        seen_packages[package] = module_id
-        if not strict_int(android["versionCode"]) or android["versionCode"] < 1:
-            fail(f"{module_id}: invalid Android versionCode")
-        cert = android["signingCertificateSha256"]
-        if not isinstance(cert, str) or not HEX64_RE.fullmatch(cert):
-            fail(f"{module_id}: invalid Android signingCertificateSha256")
+        if component_type == "android_app":
+            android = data["android"]
+            if not isinstance(android, dict) or set(android) != {"packageName", "versionCode", "signingCertificateSha256"}:
+                fail(f"{module_id}: android must contain only packageName, versionCode, and signingCertificateSha256")
+            package = android["packageName"]
+            if not isinstance(package, str) or not PACKAGE_RE.fullmatch(package):
+                fail(f"{module_id}: invalid Android package name")
+            if package in seen_packages:
+                fail(f"{module_id}: duplicate Android package name '{package}' (already used by {seen_packages[package]})")
+            seen_packages[package] = module_id
+            if not strict_int(android["versionCode"]) or android["versionCode"] < 1:
+                fail(f"{module_id}: invalid Android versionCode")
+            cert = android["signingCertificateSha256"]
+            if not isinstance(cert, str) or not HEX64_RE.fullmatch(cert):
+                fail(f"{module_id}: invalid Android signingCertificateSha256")
         artifacts = data["artifacts"]
         if not isinstance(artifacts, dict) or set(artifacts) != {"full"}:
             fail(f"{module_id}: artifacts must contain only full")
@@ -134,6 +142,30 @@ def validate_all(modules_dir: Path = MODULES):
             fail(f"{module_id}: invalid artifact sha256")
         if hashlib.sha256(artifact.read_bytes()).hexdigest() != declared_sha.lower():
             fail(f"{module_id}: artifact SHA-256 mismatch")
+        if component_type == "web_component":
+            try:
+                with zipfile.ZipFile(artifact) as bundle:
+                    entries = bundle.infolist()
+                    if len(entries) > 120:
+                        fail(f"{module_id}: HTML bundle has too many entries")
+                    total_uncompressed = 0
+                    names = set()
+                    for entry in entries:
+                        name = entry.filename
+                        parts = name.rstrip("/").split("/")
+                        if (name.startswith("/") or "\\" in name or
+                                any(part in {"", ".", ".."} for part in parts)):
+                            fail(f"{module_id}: unsafe HTML bundle path")
+                        if stat.S_ISLNK(entry.external_attr >> 16):
+                            fail(f"{module_id}: HTML bundle symlinks are not allowed")
+                        total_uncompressed += entry.file_size
+                        if total_uncompressed > 20 * 1024 * 1024:
+                            fail(f"{module_id}: HTML bundle expands beyond 20 MiB")
+                        names.add(name)
+                    if "index.html" not in names:
+                        fail(f"{module_id}: HTML bundle requires a root index.html")
+            except zipfile.BadZipFile:
+                fail(f"{module_id}: web_component artifact must be a ZIP archive")
         expected_url = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/modules/{module_id}/{rel.as_posix()}"
         artifact_url = full.get("url")
         if not isinstance(artifact_url, str) or artifact_url != expected_url:
