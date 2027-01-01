@@ -15,8 +15,13 @@ import java.util.concurrent.atomic.AtomicReference
 
 /** Rustite Local API Binder client. Invoke from a worker thread; retry after approval_required. */
 class RustiteLocalApiClient(private val context: Context) {
+    fun shareUri(uri: android.net.Uri, title: String = "Share from companion"): JSONObject {
+        context.grantUriPermission("dev.rustite.browser", uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        return request("file.share", JSONObject().put("contentUri", uri.toString()).put("title", title))
+    }
+
     fun request(service: String, params: JSONObject = JSONObject()): JSONObject {
-        require(service in setOf("component.list", "browser.open")) { "Unsupported Local API service" }
+        require(service in setOf("component.list", "browser.open", "file.share", "device.info.read", "network.status.read", "clipboard.write")) { "Unsupported Local API service" }
         val latch = CountDownLatch(1)
         val remote = AtomicReference<IBinder?>()
         val connection = object : ServiceConnection {
