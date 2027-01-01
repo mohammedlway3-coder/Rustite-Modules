@@ -16,19 +16,14 @@
   "artifacts": {
     "full": {
       "path": "releases/1.1.0/qr-studio-1.1.0.apk",
-      "sizeBytes": 902049,
-      "sha256": "1346b58d5345048f7716eac54d3ea7f82d7559ccd16d756eac392a42e9e5b381",
+      "sizeBytes": 903229,
+      "sha256": "066e56ef728958ded97f5e5736a496c946e52da78c13f2c1e3fab7e82a569c43",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.qr-studio/releases/1.1.0/qr-studio-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.qrstudio",
-    "versionCode": 31,
+    "versionCode": 32,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "MiZgyu7dRrOH9c3GIdVbWvPyJMZNiD22wbO/HefX3K6LbEeUCbptlboA6CxjFAY4EYemrPHoXOnoZvxwIN+3BA=="
   }
 }
