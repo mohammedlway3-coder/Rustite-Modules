@@ -1,0 +1,114 @@
+name: Build Rustite companion apps
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Semantic version for all five companions
+        required: true
+        type: string
+        default: "1.0.0"
+      version_code:
+        description: Android version code
+        required: true
+        type: string
+        default: "1"
+  pull_request:
+    paths: ["module-sources/companions/**", ".github/workflows/build-companion-apps.yml"]
+permissions:
+  contents: read
+jobs:
+  validate-source:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with: { gradle-version: "8.9" }
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with: { packages: platform-tools }
+      - run: yes | sdkmanager --licenses && sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - working-directory: module-sources/companions
+        run: gradle testDebugUnitTest assembleDebug --no-daemon
+  build:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    permissions: { contents: write, pull-requests: write }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: main }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with: { gradle-version: "8.9" }
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with: { packages: platform-tools }
+      - run: yes | sdkmanager --licenses && sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Restore shared signing key
+        env:
+          SIGNING_JSON: ${{ secrets.RUSTITE_ANDROID_MODULE_SIGNING_JSON }}
+        run: |
+          set -euo pipefail
+          test -n "$SIGNING_JSON"
+          python3 - <<'PY'
+          import base64,json,os
+          d=json.loads(os.environ["SIGNING_JSON"])
+          p=os.path.join(os.environ["RUNNER_TEMP"],"rustite-modules.jks")
+          open(p,"wb").write(base64.b64decode(d["keystoreBase64"],validate=True))
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+            f.write(f"RUSTITE_ANDROID_KEYSTORE_PATH={p}\n")
+            f.write(f"RUSTITE_ANDROID_KEYSTORE_PASSWORD={d['storePassword']}\n")
+            f.write(f"RUSTITE_ANDROID_KEY_ALIAS={d['keyAlias']}\n")
+            f.write(f"RUSTITE_ANDROID_KEY_PASSWORD={d['keyPassword']}\n")
+          PY
+      - name: Build signed APKs
+        working-directory: module-sources/companions
+        env:
+          V: ${{ inputs.version }}
+          C: ${{ inputs.version_code }}
+        run: gradle testDebugUnitTest assembleRelease --no-daemon -PmoduleVersion="$V" -PmoduleVersionCode="$C"
+      - name: Prepare artifacts and manifests
+        env:
+          V: ${{ inputs.version }}
+          C: ${{ inputs.version_code }}
+          SIGNING_JSON: ${{ secrets.RUSTITE_ANDROID_MODULE_SIGNING_JSON }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          d=json.loads(os.environ["SIGNING_JSON"]); v=os.environ["V"]; code=int(os.environ["C"])
+          cmd=["keytool","-list","-v","-keystore",os.environ["RUSTITE_ANDROID_KEYSTORE_PATH"],"-storepass",d["storePassword"],"-alias",d["keyAlias"]]
+          lines=subprocess.check_output(cmd,text=True).splitlines()
+          cert=next(x.split("SHA256:")[1].strip().replace(":","").lower() for x in lines if "SHA256:" in x)
+          apps=[
+           ("device-observatory","dev.rustite.companion.deviceobservatory","Device Observatory","Read-only device, Android version, battery and memory snapshot."),
+           ("qr-studio","dev.rustite.companion.qrstudio","QR Studio","Generate QR codes locally and scan QR codes with the camera."),
+           ("file-pilot","dev.rustite.companion.filepilot","File Pilot","Select files through Android's system picker and share selected file URIs."),
+           ("voice-notes","dev.rustite.companion.voicenotes","Voice Notes","Record and play audio notes stored in app-private storage."),
+           ("network-observatory","dev.rustite.companion.networkobservatory","Network Observatory","Read-only active network and connectivity snapshot.")]
+          for slug,pkg,name,desc in apps:
+           apk=Path(f"module-sources/companions/{slug}/build/outputs/apk/release/app-release.apk")
+           if not apk.is_file(): raise SystemExit(f"Missing signed APK: {apk}")
+           mid=pkg; dest=Path("modules")/mid/"releases"/v; dest.mkdir(parents=True,exist_ok=True)
+           fn=f"{slug}-{v}.apk"; target=dest/fn; target.write_bytes(apk.read_bytes())
+           m={"schemaVersion":1,"id":mid,"name":name,"version":v,"description":desc,"license":"Apache-2.0","componentType":"android_app","publisher":{"displayName":"Rustite"},"compatibility":{"minRustiteVersionCode":22,"minAndroidApi":26},"artifacts":{"full":{"path":f"releases/{v}/{fn}","sizeBytes":target.stat().st_size,"sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"url":f"https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/{mid}/releases/{v}/{fn}"}},"android":{"packageName":pkg,"versionCode":code,"signingCertificateSha256":cert}}
+           (Path("modules")/mid/"manifest.json").write_text(json.dumps(m,indent=2)+"\n",encoding="utf-8")
+          PY
+      - name: Open publication pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ inputs.version }}
+          C: ${{ inputs.version_code }}
+        run: |
+          set -euo pipefail
+          branch="publish/companions-v${V}-build${C}"
+          git switch -C "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modules
+          git commit -m "Publish five Rustite companion apps $V"
+          git push --force origin "$branch"
+          existing="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json url --jq '.[0].url // empty')"
+          if [[ -z "$existing" ]]; then gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "Publish five Rustite companion apps $V" --body "Signed APKs and manifests for all five native companions. Review and merge to publish."; fi
