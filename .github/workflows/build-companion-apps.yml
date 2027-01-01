@@ -68,7 +68,7 @@ jobs:
       - name: Build signed APKs
         working-directory: module-sources/companions
         env:
-          V: ${{ inputs.version || '1.0.0' }}
+          V: ${{ inputs.version || '1.1.0' }}
           C: ${{ inputs.version_code || github.run_number }}
         run: gradle testDebugUnitTest assembleRelease --no-daemon -PmoduleVersion="$V" -PmoduleVersionCode="$C"
       - name: Prepare artifacts and manifests
