@@ -20,5 +20,10 @@
       "sha256": "4496d967f90d523f7d0e09fcdbba5abd6e404ad88c68559f6795a26a5220b783",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.unit-lab/releases/1.1.0/unit-lab-1.1.0.zip"
     }
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "lBuIimC16eJfY+zxzxEJodw9DnkCi3BIPX4se+hU+gVVBNY0VFQWF6r29GT7z26pUpayxG7MsrzaxwF9U8mGDA=="
   }
 }
