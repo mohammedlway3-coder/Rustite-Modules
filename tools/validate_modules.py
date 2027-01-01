@@ -73,7 +73,7 @@ def validate_all(modules_dir: Path = MODULES):
         if not strict_int(data["schemaVersion"]) or data["schemaVersion"] != 1:
             fail(f"{module_id}: unsupported schemaVersion")
         component_type = data["componentType"]
-        if component_type not in {"android_app", "web_component"}:
+        if not isinstance(component_type, str) or component_type not in {"android_app", "web_component"}:
             fail(f"{module_id}: unsupported component type")
         if component_type == "android_app" and "android" not in data:
             fail(f"{module_id}: android metadata is required for android_app")
