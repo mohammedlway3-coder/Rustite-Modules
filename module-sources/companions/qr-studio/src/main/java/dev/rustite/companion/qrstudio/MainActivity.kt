@@ -12,7 +12,8 @@ class MainActivity:Activity(){
  private lateinit var input:EditText;private lateinit var image:ImageView;private lateinit var status:TextView
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);val root=LinearLayout(this).apply{orientation=1;setPadding(20,28,20,20)}
  root.addView(TextView(this).apply{text="QR Studio";textSize=26f});
- root.addView(dev.rustite.companion.sdk.RustiteLocalApiPanel(this).create())input=EditText(this).apply{hint="Text or URL to encode"};root.addView(input)
+ root.addView(dev.rustite.companion.sdk.RustiteLocalApiPanel(this).create())
+ input=EditText(this).apply{hint="Text or URL to encode"};root.addView(input)
  root.addView(Button(this).apply{text="Generate QR";setOnClickListener{generate()}})
  root.addView(Button(this).apply{text="Scan with camera";setOnClickListener{IntentIntegrator(this@MainActivity).setDesiredBarcodeFormats(IntentIntegrator.QR_CODE).setPrompt("Scan a QR code").setBeepEnabled(false).initiateScan()}})
  image=ImageView(this);root.addView(image,LinearLayout.LayoutParams(-1,0,1f));status=TextView(this);root.addView(status);setContentView(root)}
