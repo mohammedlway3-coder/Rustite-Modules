@@ -52,7 +52,6 @@ class ValidateModulesTests(unittest.TestCase):
         folder, manifest = write_module(self.modules, "dev.example.webtool")
         rel = Path("releases/1.0.0/webtool-1.0.0.zip")
         artifact = folder / rel
-        artifact.unlink()
         with zipfile.ZipFile(artifact, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             bundle.writestr("index.html", "<!doctype html><title>Test</title>")
         manifest["componentType"] = "web_component"
