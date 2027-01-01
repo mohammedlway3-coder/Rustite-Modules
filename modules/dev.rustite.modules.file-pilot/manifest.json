@@ -16,19 +16,14 @@
   "artifacts": {
     "full": {
       "path": "releases/1.1.0/file-pilot-1.1.0.apk",
-      "sizeBytes": 630553,
-      "sha256": "deba8e738040740136734ead900df8f9e74b7ff8e5b7e914e3060418d575cae1",
+      "sizeBytes": 630909,
+      "sha256": "85529ad24c5b57c8cef74c6fd70a48252cd936affa98144a3380747adeb8a8d4",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.file-pilot/releases/1.1.0/file-pilot-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.filepilot",
-    "versionCode": 27,
+    "versionCode": 29,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "la1T7yxE//46+Ogs2od72BIqEGhaOerOi5Nx9fVz0M9pRoON5OG4YocmmxgG0ZVotgJ8QL2QSyQCCYVeBGLtDA=="
   }
 }
