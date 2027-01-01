@@ -3,7 +3,7 @@
   "id": "dev.rustite.modules.file-pilot",
   "name": "File Pilot",
   "version": "1.1.0",
-  "description": "Select files through Android's system picker and send a user-selected file to Rustite's Android share sheet.",
+  "description": "Select or receive files through Android's system picker and share sheet, and send user-selected files through Rustite.",
   "license": "Apache-2.0",
   "componentType": "android_app",
   "publisher": {
@@ -16,19 +16,14 @@
   "artifacts": {
     "full": {
       "path": "releases/1.1.0/file-pilot-1.1.0.apk",
-      "sizeBytes": 630553,
-      "sha256": "deba8e738040740136734ead900df8f9e74b7ff8e5b7e914e3060418d575cae1",
+      "sizeBytes": 630909,
+      "sha256": "0b3feb7bd5600835ec79e56ba1428afd1887a2bb8a5894d1e5998e6b14e51c90",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.file-pilot/releases/1.1.0/file-pilot-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.filepilot",
-    "versionCode": 27,
+    "versionCode": 30,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "la1T7yxE//46+Ogs2od72BIqEGhaOerOi5Nx9fVz0M9pRoON5OG4YocmmxgG0ZVotgJ8QL2QSyQCCYVeBGLtDA=="
   }
 }
