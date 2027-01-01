@@ -9,6 +9,7 @@ class MainActivity:Activity(){
  private var selected:Uri?=null;private lateinit var details:TextView
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);val root=LinearLayout(this).apply{orientation=1;setPadding(22,30,22,22)}
  root.addView(TextView(this).apply{text="File Pilot";textSize=26f})
+ root.addView(dev.rustite.companion.sdk.RustiteLocalApiPanel(this).create())
  root.addView(Button(this).apply{text="Choose a file";setOnClickListener{startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply{addCategory(Intent.CATEGORY_OPENABLE);type="*/*"},41)}})
  root.addView(Button(this).apply{text="Share selected file";setOnClickListener{val u=selected;if(u==null)details.text="Choose a file first." else startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type=contentResolver.getType(u)?:"*/*";putExtra(Intent.EXTRA_STREAM,u);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},"Share file"))}})
  details=TextView(this).apply{text="No file selected. Files are accessed only through Android's system picker.";textSize=16f};root.addView(details);setContentView(root)}
