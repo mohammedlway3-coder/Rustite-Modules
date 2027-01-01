@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "dev.rustite.color-studio",
   "name": "Color Studio",
-  "version": "1.0.0",
-  "description": "Local color palette generation and CSS variable export.",
+  "version": "1.1.0",
+  "description": "Local color palette generation and CSS variable export, including sending generated CSS variables to Rustite's clipboard.",
   "license": "Apache-2.0",
   "componentType": "web_component",
   "publisher": {
@@ -15,15 +15,10 @@
   },
   "artifacts": {
     "full": {
-      "path": "releases/1.0.0/color-studio-1.0.0.zip",
-      "sizeBytes": 1304,
-      "sha256": "7bf56274052e7a2b640e549429d2c0573d4b8d7ba10bbbb5d376e3019fd49f0e",
-      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.color-studio/releases/1.0.0/color-studio-1.0.0.zip"
+      "path": "releases/1.1.0/color-studio-1.1.0.zip",
+      "sizeBytes": 1179,
+      "sha256": "c602c7ed048083e203515ef60d54de4852e2e7600babf4c09b10a9a7b300653a",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.color-studio/releases/1.1.0/color-studio-1.1.0.zip"
     }
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "GNhW8Y+ynuE1EDKWRHvdCtCdKbS8rMgXvHeMi5LYrIl8dL6gW/lZqiBVS3i7FxLQLRawmE1jmwHj+TPT1u9+AQ=="
   }
 }

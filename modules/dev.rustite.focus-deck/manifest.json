@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "dev.rustite.focus-deck",
   "name": "Focus Deck",
-  "version": "1.0.0",
-  "description": "Local focus timer and lightweight task list.",
+  "version": "1.1.0",
+  "description": "Local focus timer and task list with an action to send a focus summary to Rustite's clipboard.",
   "license": "Apache-2.0",
   "componentType": "web_component",
   "publisher": {
@@ -15,15 +15,10 @@
   },
   "artifacts": {
     "full": {
-      "path": "releases/1.0.0/focus-deck-1.0.0.zip",
-      "sizeBytes": 1135,
-      "sha256": "44e1899b343a96eb41131960a7816dec68272ae41673ac6a8700e7feea5a7254",
-      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.focus-deck/releases/1.0.0/focus-deck-1.0.0.zip"
+      "path": "releases/1.1.0/focus-deck-1.1.0.zip",
+      "sizeBytes": 1115,
+      "sha256": "542ab1f34a4e839643ae0b9a320ff0f9b7f443098c8b0db94b1b64524cb91ed5",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.focus-deck/releases/1.1.0/focus-deck-1.1.0.zip"
     }
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "7adLLctLuiZYzr5//wnxlLQ7bzyozRNwdez/kVeRBpzzQwzubqlRM1mflcoIR0PL9gVVsa2YtV3DQ3HcyzM2Ag=="
   }
 }
