@@ -88,7 +88,7 @@ jobs:
           apps=[
            ("device-observatory","dev.rustite.modules.device-observatory","dev.rustite.companion.deviceobservatory","Device Observatory","Compare this device's read-only hardware and Android snapshot with Rustite's host-device information through the approved Local API."),
            ("qr-studio","dev.rustite.modules.qr-studio","dev.rustite.companion.qrstudio","QR Studio","Generate and scan QR codes locally, then open scanned website links directly in Rustite."),
-           ("file-pilot","dev.rustite.modules.file-pilot","dev.rustite.companion.filepilot","File Pilot","Select files through Android's system picker and send a user-selected file to Rustite's Android share sheet."),
+           ("file-pilot","dev.rustite.modules.file-pilot","dev.rustite.companion.filepilot","File Pilot","Select or receive files through Android's system picker and share sheet, and send user-selected files through Rustite."),
            ("voice-notes","dev.rustite.modules.voice-notes","dev.rustite.companion.voicenotes","Voice Notes","Record and play private audio notes, then share the latest recording through Rustite."),
            ("network-observatory","dev.rustite.modules.network-observatory","dev.rustite.companion.networkobservatory","Network Observatory","Compare this companion's network state with Rustite's host network status through the approved Local API.")]
           for slug,mid,pkg,name,desc in apps:
