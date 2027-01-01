@@ -16,7 +16,7 @@ These are self-contained HTML extensions, installed and launched only by Rustite
 
 - **Device Observatory**: compare its read-only device snapshot with Rustite's host-device snapshot using `device.info.read`.
 - **QR Studio**: scan a QR code and, after checking the content, open a scanned HTTP(S) website directly in a Rustite tab using `browser.open`.
-- **File Pilot**: select a file with Android's system picker and request Rustite to open its share sheet using `file.share`.
+- **File Pilot**: select or receive files through Android's system picker and share sheet, and request Rustite to open its share sheet using `file.share`.
 - **Voice Notes**: record and play private audio notes, then request Rustite to share the latest recording using `file.share`.
 - **Network Observatory**: compare the companion's connection state with Rustite's host network state using `network.status.read`.
 
