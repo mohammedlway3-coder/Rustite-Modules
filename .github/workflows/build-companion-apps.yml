@@ -86,15 +86,15 @@ jobs:
           lines=subprocess.check_output(cmd,text=True).splitlines()
           cert=next(x.split("SHA256:")[1].strip().replace(":","").lower() for x in lines if "SHA256:" in x)
           apps=[
-           ("device-observatory","dev.rustite.companion.deviceobservatory","Device Observatory","Read-only device, Android version, battery and memory snapshot."),
-           ("qr-studio","dev.rustite.companion.qrstudio","QR Studio","Generate QR codes locally and scan QR codes with the camera."),
-           ("file-pilot","dev.rustite.companion.filepilot","File Pilot","Select files through Android's system picker and share selected file URIs."),
-           ("voice-notes","dev.rustite.companion.voicenotes","Voice Notes","Record and play audio notes stored in app-private storage."),
-           ("network-observatory","dev.rustite.companion.networkobservatory","Network Observatory","Read-only active network and connectivity snapshot.")]
-          for slug,pkg,name,desc in apps:
+           ("device-observatory","dev.rustite.modules.device-observatory","dev.rustite.companion.deviceobservatory","Device Observatory","Read-only device, Android version, battery and memory snapshot."),
+           ("qr-studio","dev.rustite.modules.qr-studio","dev.rustite.companion.qrstudio","QR Studio","Generate QR codes locally and scan QR codes with the camera."),
+           ("file-pilot","dev.rustite.modules.file-pilot","dev.rustite.companion.filepilot","File Pilot","Select files through Android's system picker and share selected file URIs."),
+           ("voice-notes","dev.rustite.modules.voice-notes","dev.rustite.companion.voicenotes","Voice Notes","Record and play audio notes stored in app-private storage."),
+           ("network-observatory","dev.rustite.modules.network-observatory","dev.rustite.companion.networkobservatory","Network Observatory","Read-only active network and connectivity snapshot.")]
+          for slug,mid,pkg,name,desc in apps:
            apk=Path(f"module-sources/companions/{slug}/build/outputs/apk/release/app-release.apk")
            if not apk.is_file(): raise SystemExit(f"Missing signed APK: {apk}")
-           mid=pkg; dest=Path("modules")/mid/"releases"/v; dest.mkdir(parents=True,exist_ok=True)
+           dest=Path("modules")/mid/"releases"/v; dest.mkdir(parents=True,exist_ok=True)
            fn=f"{slug}-{v}.apk"; target=dest/fn; target.write_bytes(apk.read_bytes())
            m={"schemaVersion":1,"id":mid,"name":name,"version":v,"description":desc,"license":"Apache-2.0","componentType":"android_app","publisher":{"displayName":"Rustite"},"compatibility":{"minRustiteVersionCode":22,"minAndroidApi":26},"artifacts":{"full":{"path":f"releases/{v}/{fn}","sizeBytes":target.stat().st_size,"sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"url":f"https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/{mid}/releases/{v}/{fn}"}},"android":{"packageName":pkg,"versionCode":code,"signingCertificateSha256":cert}}
            (Path("modules")/mid/"manifest.json").write_text(json.dumps(m,indent=2)+"\n",encoding="utf-8")
