@@ -69,7 +69,8 @@ jobs:
           git switch -C "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add modules/dev.rustite.markdown-desk modules/dev.rustite.json-workshop modules/dev.rustite.unit-lab modules/dev.rustite.color-studio modules/dev.rustite.focus-deck
+          git rm -r modules/dev.rustite.calculator .github/workflows/build-calculator-module.yml
+          git add -A modules/dev.rustite.markdown-desk modules/dev.rustite.json-workshop modules/dev.rustite.unit-lab modules/dev.rustite.color-studio modules/dev.rustite.focus-deck
           git commit -m "Publish five Rustite HTML extensions 1.0.0"
           git push --force origin "$branch"
           existing="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json url --jq '.[0].url // empty')"
