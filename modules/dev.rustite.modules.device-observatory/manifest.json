@@ -25,5 +25,10 @@
     "packageName": "dev.rustite.companion.deviceobservatory",
     "versionCode": 24,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "tv/21ZWx10Z02Z6C8sDaLkeHt/cRjKV4k2gC1nq82f7wxH/Y4B5Pmh8n/lh8t7jX6YgYLLQc1VG36ihYKAeLBA=="
   }
 }

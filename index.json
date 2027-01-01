@@ -24,27 +24,27 @@
     {
       "id": "dev.rustite.modules.device-observatory",
       "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.device-observatory/manifest.json",
-      "manifestSha256": "270923007834e18f76d6780e9bda50611d4664f31ee84b33849c17f0efc18d9b"
+      "manifestSha256": "4d2b1e33701da9136c63da48599174ecb95a7574a506f5fb8453b16343b3950d"
     },
     {
       "id": "dev.rustite.modules.file-pilot",
       "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.file-pilot/manifest.json",
-      "manifestSha256": "9411a73de46af97f20df3a0d8d40396a7b1e7672614666534bea958f429f3155"
+      "manifestSha256": "e02a7726b825fa9be9652033c2a872ef1fe55c57789eb5bcbe9a1d92d347e160"
     },
     {
       "id": "dev.rustite.modules.network-observatory",
       "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.network-observatory/manifest.json",
-      "manifestSha256": "c5cfb51e87e6023c709317e1e27a04fe2d5a71250b3ac46fa8d0627ee078dc51"
+      "manifestSha256": "5a54a92eeb083e8ab8ee589921cf2dccafdf48db105681531cef30c47699f182"
     },
     {
       "id": "dev.rustite.modules.qr-studio",
       "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.qr-studio/manifest.json",
-      "manifestSha256": "5d288c0fdd7ac4c3057ac57b4a6651cf5e99ad7ed38547e02c60c109ee94c5f9"
+      "manifestSha256": "6b63971bd3a1fd471706c6186c16e9f1cd077f27b101cf0bda87739abbe4bd8e"
     },
     {
       "id": "dev.rustite.modules.voice-notes",
       "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.voice-notes/manifest.json",
-      "manifestSha256": "e3d97f6dff060ea08ba5c40b75ceb138a527873d32496f1604a62807d26a31c3"
+      "manifestSha256": "64393fd129ffeb111f8f6650ad0b809e256a4100e2d4174cfbfda0d3f52c83f7"
     },
     {
       "id": "dev.rustite.unit-lab",
@@ -55,6 +55,6 @@
   "signature": {
     "algorithm": "Ed25519",
     "keyId": "rustite-marketplace-2026-12",
-    "value": "oglKoqBqINJG6f0YkacP7c9al61cQJ+WEqNrZ5F6rH7i4b3Ix3x99pzQ/TsWc+FBDaGghJ1wUaZIMOIRKH2BBQ=="
+    "value": "L0BYUXvpZKWbcX6sOBT4v7Qi2bc4EMbzhjG7LfE1+p0a0G/ltv9jpxyeWxc4cV1QOBo6eyF2XqDtfda3YsNsBQ=="
   }
 }
