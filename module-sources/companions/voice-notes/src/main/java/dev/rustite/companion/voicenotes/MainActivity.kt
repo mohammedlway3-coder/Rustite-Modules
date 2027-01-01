@@ -11,7 +11,8 @@ class MainActivity:Activity(){
  private var recorder:MediaRecorder?=null;private var player:MediaPlayer?=null;private var file:File?=null;private lateinit var status:TextView
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);val root=LinearLayout(this).apply{orientation=1;setPadding(22,30,22,22)}
  root.addView(TextView(this).apply{text="Voice Notes";textSize=26f});
- root.addView(dev.rustite.companion.sdk.RustiteLocalApiPanel(this).create())status=TextView(this).apply{text="Recordings stay in this app's private storage.";textSize=16f};root.addView(status)
+ root.addView(dev.rustite.companion.sdk.RustiteLocalApiPanel(this).create())
+ status=TextView(this).apply{text="Recordings stay in this app's private storage.";textSize=16f};root.addView(status)
  root.addView(Button(this).apply{text="Start recording";setOnClickListener{startRecording()}})
  root.addView(Button(this).apply{text="Stop recording";setOnClickListener{stopRecording()}})
  root.addView(Button(this).apply{text="Play latest recording";setOnClickListener{playRecording()}})
