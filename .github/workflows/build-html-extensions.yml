@@ -53,7 +53,7 @@ jobs:
                 "path": f"releases/{version}/{archive.name}",
                 "sizeBytes": len(raw),
                 "sha256": hashlib.sha256(raw).hexdigest(),
-                "url": f"https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/{component_id}/releases/{archive.name}"
+                "url": f"https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/{component_id}/releases/{version}/{archive.name}"
               }}
             }
             target = Path("modules") / component_id / "manifest.json"
