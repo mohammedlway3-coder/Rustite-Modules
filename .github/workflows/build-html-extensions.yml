@@ -1,0 +1,78 @@
+name: Build Rustite HTML extensions
+on:
+  push:
+    branches: [main]
+    paths: ["module-sources/html/**", ".github/workflows/build-html-extensions.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Package HTML extensions and prepare manifests
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          version = "1.0.0"
+          modules = [
+            ("dev.rustite.markdown-desk", "markdown-desk", "Markdown Desk", "Offline Markdown editor with live text preview and Markdown export."),
+            ("dev.rustite.json-workshop", "json-workshop", "JSON Workshop", "Offline JSON validation, formatting, and minification."),
+            ("dev.rustite.unit-lab", "unit-lab", "UnitLab", "Offline length, mass, and temperature conversion."),
+            ("dev.rustite.color-studio", "color-studio", "Color Studio", "Local color palette generation and CSS variable export."),
+            ("dev.rustite.focus-deck", "focus-deck", "Focus Deck", "Local focus timer and lightweight task list.")
+          ]
+          for component_id, slug, name, description in modules:
+            source = Path("module-sources/html") / component_id / "index.html"
+            if not source.is_file():
+              raise SystemExit(f"Missing extension entry point: {source}")
+            output_dir = Path("modules") / component_id / "releases" / version
+            output_dir.mkdir(parents=True, exist_ok=True)
+            archive = output_dir / f"{slug}-{version}.zip"
+            with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as z:
+              z.write(source, "index.html")
+            raw = archive.read_bytes()
+            manifest = {
+              "schemaVersion": 1,
+              "id": component_id,
+              "name": name,
+              "version": version,
+              "description": description,
+              "license": "Apache-2.0",
+              "componentType": "web_component",
+              "publisher": {"displayName": "Rustite"},
+              "compatibility": {"minRustiteVersionCode": 820, "minAndroidApi": 26},
+              "artifacts": {"full": {
+                "path": f"releases/{version}/{archive.name}",
+                "sizeBytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "url": f"https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/{component_id}/releases/{archive.name}"
+              }}
+            }
+            target = Path("modules") / component_id / "manifest.json"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Open publication pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="publish/html-extensions-v1.0.0"
+          git switch -C "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modules/dev.rustite.markdown-desk modules/dev.rustite.json-workshop modules/dev.rustite.unit-lab modules/dev.rustite.color-studio modules/dev.rustite.focus-deck
+          git commit -m "Publish five Rustite HTML extensions 1.0.0"
+          git push --force origin "$branch"
+          existing="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json url --jq '.[0].url // empty')"
+          if [[ -z "$existing" ]]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "Publish five Rustite HTML extensions 1.0.0" --body "Packages the five Rustite-only HTML extensions as bounded ZIP artifacts and adds Marketplace manifests. Review and merge to publish signed metadata."
+          fi
