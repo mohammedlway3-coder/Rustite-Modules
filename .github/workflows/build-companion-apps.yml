@@ -73,7 +73,7 @@ jobs:
         run: gradle testDebugUnitTest assembleRelease --no-daemon -PmoduleVersion="$V" -PmoduleVersionCode="$C"
       - name: Prepare artifacts and manifests
         env:
-          V: ${{ inputs.version || '1.0.0' }}
+          V: ${{ inputs.version || '1.1.0' }}
           C: ${{ inputs.version_code || github.run_number }}
           SIGNING_JSON: ${{ secrets.RUSTITE_ANDROID_MODULE_SIGNING_JSON }}
         run: |
@@ -86,11 +86,11 @@ jobs:
           lines=subprocess.check_output(cmd,text=True).splitlines()
           cert=next(x.split("SHA256:")[1].strip().replace(":","").lower() for x in lines if "SHA256:" in x)
           apps=[
-           ("device-observatory","dev.rustite.modules.device-observatory","dev.rustite.companion.deviceobservatory","Device Observatory","Read-only device, Android version, battery and memory snapshot."),
-           ("qr-studio","dev.rustite.modules.qr-studio","dev.rustite.companion.qrstudio","QR Studio","Generate QR codes locally and scan QR codes with the camera."),
-           ("file-pilot","dev.rustite.modules.file-pilot","dev.rustite.companion.filepilot","File Pilot","Select files through Android's system picker and share selected file URIs."),
-           ("voice-notes","dev.rustite.modules.voice-notes","dev.rustite.companion.voicenotes","Voice Notes","Record and play audio notes stored in app-private storage."),
-           ("network-observatory","dev.rustite.modules.network-observatory","dev.rustite.companion.networkobservatory","Network Observatory","Read-only active network and connectivity snapshot.")]
+           ("device-observatory","dev.rustite.modules.device-observatory","dev.rustite.companion.deviceobservatory","Device Observatory","Compare this device's read-only hardware and Android snapshot with Rustite's host-device information through the approved Local API."),
+           ("qr-studio","dev.rustite.modules.qr-studio","dev.rustite.companion.qrstudio","QR Studio","Generate and scan QR codes locally, then open scanned website links directly in Rustite."),
+           ("file-pilot","dev.rustite.modules.file-pilot","dev.rustite.companion.filepilot","File Pilot","Select files through Android's system picker and send a user-selected file to Rustite's Android share sheet."),
+           ("voice-notes","dev.rustite.modules.voice-notes","dev.rustite.companion.voicenotes","Voice Notes","Record and play private audio notes, then share the latest recording through Rustite."),
+           ("network-observatory","dev.rustite.modules.network-observatory","dev.rustite.companion.networkobservatory","Network Observatory","Compare this companion's network state with Rustite's host network status through the approved Local API.")]
           for slug,mid,pkg,name,desc in apps:
            apk_dir=Path(f"module-sources/companions/{slug}/build/outputs/apk/release")
            candidates=sorted(apk_dir.glob("*.apk"))
@@ -104,7 +104,7 @@ jobs:
       - name: Open publication pull request
         env:
           GH_TOKEN: ${{ github.token }}
-          V: ${{ inputs.version || '1.0.0' }}
+          V: ${{ inputs.version || '1.1.0' }}
           C: ${{ inputs.version_code || github.run_number }}
         run: |
           set -euo pipefail
