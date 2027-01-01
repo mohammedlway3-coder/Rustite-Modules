@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.IBinder
+import android.os.Build
 import android.os.Parcel
 import org.json.JSONObject
 import java.util.UUID
@@ -26,7 +27,9 @@ class RustiteLocalApiClient(private val context: Context) {
             override fun onServiceDisconnected(name: ComponentName?) { remote.set(null) }
         }
         val intent = Intent("dev.rustite.action.LOCAL_API").setPackage("dev.rustite.browser")
-        if (!context.bindService(intent, connection, Context.BIND_AUTO_CREATE))
+        val bindFlags = Context.BIND_AUTO_CREATE or
+            (if (Build.VERSION.SDK_INT >= 34) Context.BIND_ALLOW_ACTIVITY_STARTS else 0)
+        if (!context.bindService(intent, connection, bindFlags))
             return JSONObject().put("ok", false).put("error", "rustite_unavailable")
         try {
             if (!latch.await(5, TimeUnit.SECONDS))
