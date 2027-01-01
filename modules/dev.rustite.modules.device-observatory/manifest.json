@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.rustite.modules.device-observatory",
+  "name": "Device Observatory",
+  "version": "1.0.0",
+  "description": "Read-only device, Android version, battery and memory snapshot.",
+  "license": "Apache-2.0",
+  "componentType": "android_app",
+  "publisher": {
+    "displayName": "Rustite"
+  },
+  "compatibility": {
+    "minRustiteVersionCode": 22,
+    "minAndroidApi": 26
+  },
+  "artifacts": {
+    "full": {
+      "path": "releases/1.0.0/device-observatory-1.0.0.apk",
+      "sizeBytes": 629837,
+      "sha256": "0888a6ecd62dc45b1763a5911ba30c05679527da485ec7f114ae207674f20496",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.device-observatory/releases/1.0.0/device-observatory-1.0.0.apk"
+    }
+  },
+  "android": {
+    "packageName": "dev.rustite.companion.deviceobservatory",
+    "versionCode": 13,
+    "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  }
+}
