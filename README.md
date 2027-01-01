@@ -1,45 +1,85 @@
 # Rustite Modules
 
-The community module repository for the [Rustite browser](https://github.com/mohammedlway3-coder/Rustite).
+The official module repository for the [Rustite Android browser](https://github.com/mohammedlway3-coder/Rustite). It contains lightweight HTML extensions and native Android companion apps that connect to Rustite through its permission-controlled Local API.
 
-Third-party developers contribute modules by opening pull requests here. After review and merge, Rustite discovers them when the Marketplace is refreshed and downloads only the selected module's release files from this repository.
+## The ecosystem
 
-## HTML-first policy (rollout pending)
+### HTML extensions
 
-Small, lightweight modules are intended to run as HTML, CSS, and JavaScript inside Rustite rather than being shipped as separate Android apps.
+HTML extensions run **inside Rustite**, in its private, restricted WebView host. They are not ordinary HTML files intended to open in Chrome or a generic viewer.
 
-The intended rule is to use HTML for modules under **3 MB (3,000,000 bytes)** that have lightweight processing and memory needs and can operate safely in the browser sandbox without privileged Android APIs or native background services. Android APKs are reserved for genuine native requirements or workloads unsuitable for the browser runtime.
+The initial extension collection includes:
 
-**Current submission limitation:** the published `module.schema.json` and `tools/validate_modules.py` currently accept only `android_app` manifests. Rustite's restricted HTML runtime is also not enabled. HTML modules therefore cannot currently pass repository validation or be published as launchable Marketplace modules. The HTML-first rule becomes enforceable when the matching schema, validator, and runtime are released together. Do not submit an APK as a workaround for a lightweight HTML module; keep it in development until that support lands.
+- **Markdown Desk**: write and preview Markdown, then export a `.md` file.
+- **JSON Workshop**: validate, format, and minify JSON.
+- **UnitLab**: convert length, mass, and temperature.
+- **Color Studio**: generate palettes and export CSS variables.
+- **Focus Deck**: use a focus timer and lightweight task list.
 
-The existing Calculator APK is a grandfathered proof-of-concept. See [CONTRIBUTING.md](CONTRIBUTING.md) for the current submission contract.
+The extensions are self-contained and do not need remote libraries or services. Rustite validates the archive hash and extracts the bundle into private app storage before launching its root `index.html`.
 
-## Layout
+### Native companion apps
+
+Native companions are reserved for Android capabilities that benefit from a separate app:
+
+- **Device Observatory**: read-only device, Android version, battery, and memory snapshot.
+- **QR Studio**: generate QR codes locally and scan them with the camera.
+- **File Pilot**: select files through Android's system picker and share selected URIs.
+- **Voice Notes**: record and play notes stored in app-private storage.
+- **Network Observatory**: read-only network connectivity snapshot.
+
+Each companion includes a Rustite connection panel. The shared SDK currently demonstrates:
+- `component.list`: list installed Rustite companion apps and HTML extensions.
+- `browser.open`: request that Rustite open an HTTP or HTTPS URL in a regular browser tab.
+
+Each capability requires explicit approval in Rustite. Companion APKs must be signed with the protected shared signing identity so Android's signature-level Local API permission can authenticate them.
+
+## Local API and developer integration
+
+Rustite's Local API is a broker, not an unrestricted localhost server. It uses component-scoped, short-lived grants and capability checks. HTML extensions receive a main-frame, origin-scoped JavaScript bridge. Android companions use authenticated Binder IPC.
+
+The current public SDK source is in `module-sources/companions/sdk/`. See the [Local API developer contract](https://github.com/mohammedlway3-coder/Rustite/blob/main/docs/developer/LOCAL_API.md) for request envelopes, security boundaries, and implementation status.
+
+The currently enabled APIs are intentionally narrow. File sharing, device data APIs, and production component-to-component service registrations are not yet enabled.
+
+## Repository layout
 
 ```
 index.json
 modules/<publisher>.<module-id>/
   manifest.json
   releases/<version>/<artifact>
+
+module-sources/
+  html/<component-id>/index.html
+  companions/
+    <app-module>/
+    sdk/
 ```
 
-The index is generated and signed by the repository maintainer workflow. Contributors submit their module folder, not the index or signing material.
+The Marketplace index and manifests are signed by the repository's protected Ed25519 signing workflow. Contributors must not modify signatures or submit private signing material.
 
-## Publishing
+## Build and publishing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Every module needs a unique stable ID, valid manifest, versioned release artifact, canonical raw-content download URL, exact size and SHA-256, compatibility declarations, and publisher identity.
+- HTML extensions are packaged into ZIP bundles and a publication pull request is created automatically.
+- Companion apps are built as signed APKs with the protected shared Android signing key. A publication pull request is created with the APKs and their manifests.
+- After a publication PR is reviewed and merged, the signing workflow validates the modules, signs their manifests, and regenerates `index.json`.
 
-Pull requests are validated automatically. Maintainers review submissions and the protected signing workflow adds trusted signatures after merge.
+For native companion development, use JDK 17, Gradle 8.9, and Android SDK platform 35:
 
-## Security
+```sh
+cd module-sources/companions
+gradle testDebugUnitTest assembleDebug --no-daemon
+```
 
-- Never submit private keys, passwords, access tokens, or personal data.
-- Do not add unrelated application source code or modify another publisher's module.
-- Rustite currently verifies signed metadata and artifact hashes before handing Android APK modules to Android's installer. HTML bundle execution is not enabled yet.
-- A valid signature proves approved provenance and integrity, not that software is harmless. Review permissions and publisher details before installing.
+For the submission contract, see [CONTRIBUTING.md](CONTRIBUTING.md). Validation checks manifest fields, canonical artifact URLs, file sizes, SHA-256 hashes, signatures, and safe HTML ZIP contents.
 
-The repository-level GPL-3.0 license covers the repository's own infrastructure and documentation where applicable. Each submitted module must declare its own license in its manifest; publishers are responsible for having the rights to distribute that module.
+## Security notes
 
-## Module submission validation
+- Never commit private keys, passwords, access tokens, or personal data.
+- Do not add symlinks or path-traversal entries to HTML archives.
+- HTML extensions have no arbitrary network access in Rustite's restricted host.
+- Android companion IPC requires the shared signing identity and explicit capability approval.
+- A valid signature proves provenance and integrity, not that a component is harmless. Review each module before installing it.
 
-Module manifests are checked by `tools/validate_modules.py` before publication. Validation rejects symlinks, unexpected schema fields, non-integer numeric values, duplicate Android package names, non-canonical artifact paths or URLs, artifact checksum mismatches, and malformed Ed25519 signature metadata. Run the regression suite with `python tools/test_validate_modules.py` before submitting changes.
+The repository-level GPL-3.0 license covers repository infrastructure and documentation where applicable. Each module declares its own license in its manifest.
