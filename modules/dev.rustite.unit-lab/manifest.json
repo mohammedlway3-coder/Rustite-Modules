@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.rustite.unit-lab",
+  "name": "UnitLab",
+  "version": "1.0.0",
+  "description": "Offline length, mass, and temperature conversion.",
+  "license": "Apache-2.0",
+  "componentType": "web_component",
+  "publisher": {
+    "displayName": "Rustite"
+  },
+  "compatibility": {
+    "minRustiteVersionCode": 820,
+    "minAndroidApi": 26
+  },
+  "artifacts": {
+    "full": {
+      "path": "releases/1.0.0/unit-lab-1.0.0.zip",
+      "sizeBytes": 1332,
+      "sha256": "af3d8a3a9cbbe8f1764776252927a9bf398c6d48b79fbd920d5ba08dbf0fe327",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.unit-lab/releases/1.0.0/unit-lab-1.0.0.zip"
+    }
+  }
+}
