@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.rustite.json-workshop",
+  "name": "JSON Workshop",
+  "version": "1.0.0",
+  "description": "Offline JSON validation, formatting, and minification.",
+  "license": "Apache-2.0",
+  "componentType": "web_component",
+  "publisher": {
+    "displayName": "Rustite"
+  },
+  "compatibility": {
+    "minRustiteVersionCode": 820,
+    "minAndroidApi": 26
+  },
+  "artifacts": {
+    "full": {
+      "path": "releases/1.0.0/json-workshop-1.0.0.zip",
+      "sizeBytes": 1065,
+      "sha256": "8ac73e70a35f20dbb6c6f7b21768c2ed2f98882ab7be5e6609dfd0bd26f8a708",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.json-workshop/releases/1.0.0/json-workshop-1.0.0.zip"
+    }
+  }
+}
