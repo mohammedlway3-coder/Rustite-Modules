@@ -8,6 +8,7 @@ class MainActivity:Activity(){
  private lateinit var info:TextView
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);val root=LinearLayout(this).apply{orientation=1;setPadding(24,32,24,24)}
  root.addView(TextView(this).apply{text="Device Observatory";textSize=26f})
+ root.addView(dev.rustite.companion.sdk.RustiteLocalApiPanel(this).create())
  info=TextView(this).apply{textSize=16f};root.addView(info,LinearLayout.LayoutParams(-1,0,1f))
  root.addView(Button(this).apply{text="Refresh device snapshot";setOnClickListener{refresh()}})
  setContentView(root);refresh()}
