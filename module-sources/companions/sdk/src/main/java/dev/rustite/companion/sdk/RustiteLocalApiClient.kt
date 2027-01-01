@@ -15,6 +15,15 @@ import java.util.concurrent.atomic.AtomicReference
 
 /** Rustite Local API Binder client. Invoke from a worker thread; retry after approval_required. */
 class RustiteLocalApiClient(private val context: Context) {
+    companion object {
+        private val COMPONENT_IDS = mapOf(
+            "dev.rustite.companion.deviceobservatory" to "dev.rustite.modules.device-observatory",
+            "dev.rustite.companion.qrstudio" to "dev.rustite.modules.qr-studio",
+            "dev.rustite.companion.filepilot" to "dev.rustite.modules.file-pilot",
+            "dev.rustite.companion.voicenotes" to "dev.rustite.modules.voice-notes",
+            "dev.rustite.companion.networkobservatory" to "dev.rustite.modules.network-observatory"
+        )
+    }
     fun shareUri(uri: android.net.Uri, title: String = "Share from companion"): JSONObject {
         context.grantUriPermission("dev.rustite.browser", uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
         return request("file.share", JSONObject().put("contentUri", uri.toString()).put("title", title))
@@ -39,9 +48,12 @@ class RustiteLocalApiClient(private val context: Context) {
         try {
             if (!latch.await(5, TimeUnit.SECONDS))
                 return JSONObject().put("ok", false).put("error", "bind_timeout")
+            val componentId = COMPONENT_IDS[context.packageName]
+                ?: return JSONObject().put("ok", false).put("error", "unknown_companion_package")
             val payload = JSONObject().put("protocol", "rustite.local.v1")
                 .put("requestId", UUID.randomUUID().toString())
                 .put("service", service).put("params", params)
+            RustiteCompanionProof.attach(context, payload, componentId)
             val data = Parcel.obtain()
             val reply = Parcel.obtain()
             try {
