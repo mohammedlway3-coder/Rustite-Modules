@@ -2,11 +2,11 @@
 
 Five Android companion apps are included as a multi-module Gradle project:
 
-- **Device Observatory**: read-only device model, Android version, battery percentage, and memory snapshot.
-- **QR Studio**: local QR generation and camera scanning (ZXing).
-- **File Pilot**: user-selected file access through Android's Storage Access Framework and safe URI sharing.
-- **Voice Notes**: microphone recording and playback in app-private storage.
-- **Network Observatory**: read-only active network and connectivity capability snapshot.
+- **Device Observatory**: compares its read-only device model, Android version, battery, and memory snapshot with Rustite's host-device information.
+- **QR Studio**: generates and scans QR codes locally, then opens a scanned HTTP(S) website in a Rustite tab.
+- **File Pilot**: selects files through Android's Storage Access Framework and can send the selected content URI to Rustite's share sheet.
+- **Voice Notes**: records and plays notes in app-private storage and can share the latest recording through Rustite.
+- **Network Observatory**: compares its current network state with Rustite's host network status.
 
 Build with JDK 17, Gradle 8.9, and Android SDK platform 35:
 
@@ -14,16 +14,18 @@ Build with JDK 17, Gradle 8.9, and Android SDK platform 35:
 gradle testDebugUnitTest assembleDebug --no-daemon
 ```
 
-QR Studio uses ZXing Android Embedded from Maven Central.
+QR Studio uses ZXing Android Embedded from Maven Central. Voice Notes uses AndroidX FileProvider to grant Rustite temporary read access to its latest private recording only when the user requests sharing.
 
 ## Rustite Local API
 
-A shared Binder client and visible connection panel are wired into all five app modules through `sdk/src/main/java/dev/rustite/companion/sdk/`. Each app includes a **Connect to Rustite** control. It binds only to Rustite's explicit package and action, performs a bounded Binder transaction on a worker thread, and exposes `component.list` and `browser.open`. Each service has a separate Rustite approval. A request can return `approval_required`; approve the request in Rustite, then retry from the companion.
+The shared SDK is in `sdk/src/main/java/dev/rustite/companion/sdk/`. It binds only to Rustite's explicit package and Binder action, sends bounded requests on a worker thread, and supports:
 
-Companion apps must declare:
+- `browser.open`
+- `component.list`
+- `device.info.read`
+- `network.status.read`
+- `file.share`
 
-```xml
-<uses-permission android:name="dev.rustite.permission.LOCAL_API" />
-```
+Every capability is separately approved in Rustite and receives a short-lived component-scoped token. A first request may return `approval_required`; the user approves it in Rustite and retries the app's action. File sharing grants Rustite read access only to the user-selected content URI.
 
-The permission is signature-protected. APKs must be signed with the same protected signing identity as Rustite. The SDK source is now included in all five app builds. Signed Marketplace component manifests and APK artifacts still require the protected signing workflow and publication review. The Binder approval flow and each app's connection controls still need end-to-end testing on a device before these are called production-ready.
+The APKs must be signed with the protected shared signing identity so Android's signature-level Local API permission can authenticate them. The Binder flow is compiled and packaged, but its real-device approval and share-sheet behavior still require hands-on testing.
