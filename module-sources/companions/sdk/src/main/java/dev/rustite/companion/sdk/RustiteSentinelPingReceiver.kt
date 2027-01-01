@@ -24,12 +24,16 @@ class RustiteSentinelPingReceiver : BroadcastReceiver() {
             .put("package", context.packageName)
             .put("componentId", componentId)
             .put("versionCode", try {
-                if (Build.VERSION.SDK_INT >= 33) {
+                val info = if (Build.VERSION.SDK_INT >= 33) {
                     context.packageManager.getPackageInfo(context.packageName,
-                        android.content.pm.PackageManager.PackageInfoFlags.of(0)).longVersionCode
+                        android.content.pm.PackageManager.PackageInfoFlags.of(0))
                 } else {
                     @Suppress("DEPRECATION")
-                    context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode
+                    context.packageManager.getPackageInfo(context.packageName, 0)
+                }
+                if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else {
+                    @Suppress("DEPRECATION")
+                    info.versionCode.toLong()
                 }
             } catch (_: Exception) { -1L })
             .put("respondedAt", System.currentTimeMillis())
