@@ -25,5 +25,10 @@
     "packageName": "dev.rustite.companion.filepilot",
     "versionCode": 40,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "WOUbtC94MNaUHhxfHc29t/kc6XPu4DzujleUI2pJO3tt3PIpAzBXmSMLsLu5Q0kGrkBS5OGUMcTtVEre4eTFDA=="
   }
 }
