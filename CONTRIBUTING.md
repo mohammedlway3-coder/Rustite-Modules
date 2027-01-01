@@ -1,25 +1,32 @@
-# Contributing a module
+# Contributing a Rustite module
 
-## 1. Choose the module type
+Rustite supports two component types: **web_component** and **android_app**. Prefer HTML when a feature can run safely inside Rustite's restricted WebView host. Use an Android app only when the feature genuinely needs native Android APIs or a separate app lifecycle.
 
-Rustite Marketplace follows an **HTML-first rule**.
+## 1. HTML extensions
 
-A new module must be an HTML bundle (HTML, CSS, and JavaScript) hosted and executed inside Rustite's browser when all of the following are true:
+HTML extensions are installed and launched by Rustite. They are not generic HTML downloads and must not depend on Chrome or a third-party viewer.
 
-- Its complete packaged release is smaller than 3 MB (3,000,000 bytes).
-- It has lightweight CPU, memory, and background-work requirements.
-- Its functionality can be implemented safely within the browser runtime.
-- It does not require privileged Android APIs, persistent native background services, or other capabilities unavailable to browser modules.
+- Put source in `module-sources/html/<module-id>/index.html`.
+- Keep the bundle self-contained. Do not rely on remote scripts or arbitrary network access.
+- The package workflow creates a ZIP with a root `index.html`, computes its exact size and SHA-256, and prepares a Marketplace manifest.
+- Rustite installs the verified archive into private storage and runs it in its restricted extension host.
+- Use only the injected `window.Rustite` bridge for supported host capabilities. Do not create your own localhost connection.
 
-Use an HTML module even if an APK would also work. Examples include calculators, unit converters, note tools, simple games, text utilities, dashboards, and lightweight productivity tools.
+The current HTML bridge supports `component.list` and approved `browser.open` requests. Further APIs require explicit design, implementation, and user approval.
 
-An Android APK is permitted when the module genuinely needs native Android capabilities, sustained background execution, hardware integration unavailable to the browser runtime, or substantial processing/resources that make browser execution unsuitable. The 3 MB threshold is a default decision rule, not a loophole: a small module that needs native capabilities may still be an APK, and a large but lightweight web experience should be reviewed rather than automatically treated as native.
+## 2. Native companion apps
 
-For HTML modules, submit a self-contained HTML bundle with a clear entry point. Keep dependencies bundled or use only explicitly approved remote resources. Declare required capabilities and network use. Modules must not attempt to escape the browser sandbox or access Rustite's private app data.
+Native companions are for genuine Android capabilities. Five example projects are in `module-sources/companions/`: Device Observatory, QR Studio, File Pilot, Voice Notes, and Network Observatory.
 
-**Current schema and runtime limitation:** Rustite's Marketplace UI can recognize `web_component` metadata, but this repository's current `module.schema.json` and `tools/validate_modules.py` accept only `android_app` manifests, and the in-app restricted HTML runtime is not enabled. An HTML submission therefore cannot currently pass repository CI or be published as a launchable Marketplace module. The HTML-first policy is the intended future rule; it becomes enforceable only when the schema, validator, signed-bundle pipeline, and Rustite runtime are released together. Do not submit an APK as a workaround for a lightweight HTML module. Keep it in development until HTML submissions are explicitly enabled. The existing Calculator APK is a grandfathered legacy proof-of-concept.
+- Build with JDK 17, Gradle 8.9, and Android SDK platform 35.
+- The shared SDK lives in `module-sources/companions/sdk/`.
+- Companion apps must declare `dev.rustite.permission.LOCAL_API`.
+- APKs must be signed by the protected shared Rustite signing identity. Contributors never receive or upload the private signing key.
+- Package names must be unique and must match the trusted Rustite companion registry.
 
-## 2. Add a module folder
+The current companion SDK demonstrates `component.list` and `browser.open`. Each capability is separately approved in Rustite and granted with a short-lived component-scoped token.
+
+## 3. Manifest and release layout
 
 Use:
 
@@ -31,42 +38,24 @@ modules/<publisher>.<module-name>/
       <artifact-file>
 ```
 
-For current submissions, the manifest must follow [module.schema.json](module.schema.json), which currently defines Android APK modules only. Required metadata includes:
-- schema version, ID, name, semantic version and description
-- component type and publisher display name
-- minimum Rustite version code and Android API
-- artifact relative path, exact byte size and SHA-256
-- canonical HTTPS artifact URL under this repository's `raw.githubusercontent.com/.../modules/<module-id>/releases/<version>/` path
-- For Android apps only: Android package name, version code and signing-certificate SHA-256
-- A future HTML manifest schema will define a local HTML entry point inside the verified bundle; this field is not accepted by the current validator
+Manifests follow [module.schema.json](module.schema.json). Both component types require schema version, stable ID, name, semantic version, description, license, publisher, compatibility, and a full artifact record containing canonical URL, exact byte size, and SHA-256.
 
-The artifact path must remain inside your module's own `releases/` directory. The current release limit is 90 MB. HTML-first eligibility is assessed using the complete packaged artifact size.
+- `android_app` manifests additionally require Android package name, version code, and signing-certificate SHA-256.
+- `web_component` manifests must not include Android APK metadata.
+- Artifact paths must remain inside the module's own `releases/<version>/` directory.
+- HTML ZIPs must contain a root `index.html`, avoid symlinks and traversal paths, contain no more than 120 entries, and expand to no more than 20 MiB.
+- The maximum artifact size is 90 MB.
 
-## 3. Android signing policy
+## 4. Automated publishing
 
-All Android Marketplace modules are signed by one Rustite-controlled Android signing identity. This avoids creating a GitHub secret for every module and keeps the private key away from contributors.
+- HTML source changes trigger the HTML packaging workflow, which opens a publication PR with ZIP artifacts and manifests.
+- Companion source changes trigger the signed APK build workflow, which uses the protected shared Android signing key and opens a publication PR with APKs and manifests.
+- After a publication PR is reviewed and merged, the protected Ed25519 workflow validates the module artifacts, signs each manifest, and regenerates `index.json`.
 
-- Developers must never request, receive, or upload the central signing key.
-- Do not add a `signature` field. Trusted Ed25519 manifest and index signatures are added by the maintainer workflow after review.
-- The central Android signing secret is stored once in repository Actions secrets as `RUSTITE_ANDROID_MODULE_SIGNING_JSON`.
-- Only trusted workflows running from the protected `main` branch may access it.
-- The Android signing certificate fingerprint in every published manifest must match the central Rustite certificate.
-- Keep each module's Android package name unique. The package name plus central certificate identifies its installed app/update lineage.
+Do not edit `index.json`, publisher signing material, or generated signatures manually. Do not submit private keys, passwords, access tokens, or personal data.
 
-HTML modules do not receive an Android APK signature. Their bundle hash is covered by the signed manifest and signed Marketplace index, and Rustite must verify the bundle before opening it in its restricted browser runtime.
+## 5. Updates and safety
 
-## 4. Open a pull request
+Keep the same module ID and component type for updates. Increase the semantic version and add a new versioned release artifact. Android apps must also keep the same package name and signing identity and increase their Android version code.
 
-Your PR should add or update only your module's folder and its source/build materials. Do not edit `index.json`, signing tools, workflows, schemas, or another publisher's module.
-
-Automated checks validate the manifest, paths, artifact existence, exact size and SHA-256. Maintainers review source, permissions/capabilities, package identity where applicable, and build provenance before publishing.
-
-After approval, a trusted workflow signs the manifest and rebuilds the signed index. Rustite discovers the module on the next Marketplace refresh.
-
-## 5. Publish updates
-
-Keep the same module ID and component type for updates. Increase the semantic version, add a new version folder, update the manifest, and retain previous release files. Android modules must also keep the same Android package name and central signing identity and increase the Android version code.
-
-## Safety
-
-Modules are third-party software. A valid signature establishes approved provenance and file integrity, not that a module is harmless. HTML modules must run in Rustite's restricted browser context, with no access to app-private files or native bridges unless a narrowly scoped capability is explicitly reviewed and granted. Review requested permissions, capabilities, network access, and publisher information before installing.
+A valid signature proves approved provenance and integrity, not that software is harmless. Maintainers review source, requested capabilities, permissions, network use, and build provenance. HTML modules must remain inside Rustite's restricted browser context. Native companion APIs are capability-gated and must not access cookies, credentials, authenticator secrets, or unrestricted app storage.
