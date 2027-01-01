@@ -4,7 +4,7 @@ Five Android companion apps are included as a multi-module Gradle project:
 
 - **Device Observatory**: compares its read-only device model, Android version, battery, and memory snapshot with Rustite's host-device information.
 - **QR Studio**: generates and scans QR codes locally, then opens a scanned HTTP(S) website in a Rustite tab.
-- **File Pilot**: selects files through Android's Storage Access Framework and can send the selected content URI to Rustite's share sheet.
+- **File Pilot**: selects files through Android's Storage Access Framework, receives files from other companions through the Android share sheet, and can send the selected content URI to Rustite's share sheet.
 - **Voice Notes**: records and plays notes in app-private storage and can share the latest recording through Rustite.
 - **Network Observatory**: compares its current network state with Rustite's host network status.
 
