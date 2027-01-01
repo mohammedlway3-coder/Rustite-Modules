@@ -16,19 +16,14 @@
   "artifacts": {
     "full": {
       "path": "releases/1.0.0/device-observatory-1.0.0.apk",
-      "sizeBytes": 629837,
-      "sha256": "0888a6ecd62dc45b1763a5911ba30c05679527da485ec7f114ae207674f20496",
+      "sizeBytes": 630517,
+      "sha256": "f2200cebdd54e0294cad5cfd6a66b7e89758b0b35a40fe9ce0969811257396b3",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.device-observatory/releases/1.0.0/device-observatory-1.0.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.deviceobservatory",
-    "versionCode": 13,
+    "versionCode": 22,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "ELlqVLLOJb8t8w5sQiO5EZOWeBHcguuHXCLsVmK/zGwEMugI3RFsChA8OrTcuXok6rg+8xeOixGTPDq7vibmAQ=="
   }
 }
