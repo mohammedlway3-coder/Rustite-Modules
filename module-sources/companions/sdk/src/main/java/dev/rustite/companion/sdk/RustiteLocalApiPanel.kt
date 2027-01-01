@@ -32,7 +32,7 @@ class RustiteLocalApiPanel(context: Context) {
         })
         val urlInput = EditText(context).apply {
             hint = "https://example.com"
-            singleLine = true
+            isSingleLine = true
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
         }
         addView(urlInput)
