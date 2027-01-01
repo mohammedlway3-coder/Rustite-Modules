@@ -21,7 +21,7 @@ jobs:
           python3 - <<'PY'
           import hashlib, json, zipfile
           from pathlib import Path
-          version = "1.0.0"
+          version = "1.1.0"
           modules = [
             ("dev.rustite.markdown-desk", "markdown-desk", "Markdown Desk", "Offline Markdown editor with live text preview and Markdown export."),
             ("dev.rustite.json-workshop", "json-workshop", "JSON Workshop", "Offline JSON validation, formatting, and minification."),
@@ -65,12 +65,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          branch="publish/html-extensions-v1.0.0"
+          branch="publish/html-extensions-v1.1.0"
           git fetch origin main
           git switch -C "$branch" FETCH_HEAD
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -r modules/dev.rustite.calculator .github/workflows/build-calculator-module.yml
+          git rm -r --ignore-unmatch modules/dev.rustite.calculator .github/workflows/build-calculator-module.yml
           git add -A modules/dev.rustite.markdown-desk modules/dev.rustite.json-workshop modules/dev.rustite.unit-lab modules/dev.rustite.color-studio modules/dev.rustite.focus-deck
           git commit -m "Publish five Rustite HTML extensions 1.0.0"
           git push --force origin "$branch"
