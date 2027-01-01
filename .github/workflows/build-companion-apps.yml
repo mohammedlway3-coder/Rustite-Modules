@@ -73,8 +73,8 @@ jobs:
         run: gradle testDebugUnitTest assembleRelease --no-daemon -PmoduleVersion="$V" -PmoduleVersionCode="$C"
       - name: Prepare artifacts and manifests
         env:
-          V: ${{ inputs.version }}
-          C: ${{ inputs.version_code }}
+          V: ${{ inputs.version || '1.0.0' }}
+          C: ${{ inputs.version_code || github.run_number }}
           SIGNING_JSON: ${{ secrets.RUSTITE_ANDROID_MODULE_SIGNING_JSON }}
         run: |
           set -euo pipefail
@@ -102,8 +102,8 @@ jobs:
       - name: Open publication pull request
         env:
           GH_TOKEN: ${{ github.token }}
-          V: ${{ inputs.version }}
-          C: ${{ inputs.version_code }}
+          V: ${{ inputs.version || '1.0.0' }}
+          C: ${{ inputs.version_code || github.run_number }}
         run: |
           set -euo pipefail
           branch="publish/companions-v${V}-build${C}"
