@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "dev.rustite.modules.voice-notes",
   "name": "Voice Notes",
-  "version": "1.0.0",
-  "description": "Record and play audio notes stored in app-private storage.",
+  "version": "1.1.0",
+  "description": "Record and play private audio notes, then share the latest recording through Rustite.",
   "license": "Apache-2.0",
   "componentType": "android_app",
   "publisher": {
@@ -15,20 +15,15 @@
   },
   "artifacts": {
     "full": {
-      "path": "releases/1.0.0/voice-notes-1.0.0.apk",
-      "sizeBytes": 630077,
-      "sha256": "e10ff8d0563221624346b69d11ec91ad0ce037f7aad72de979ddaa6ed13c5a2c",
-      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.voice-notes/releases/1.0.0/voice-notes-1.0.0.apk"
+      "path": "releases/1.1.0/voice-notes-1.1.0.apk",
+      "sizeBytes": 1690766,
+      "sha256": "b351671d59cff3db5a2733caac99b726cf8b86c5318143d399b44a058dc49325",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.voice-notes/releases/1.1.0/voice-notes-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.voicenotes",
-    "versionCode": 13,
+    "versionCode": 24,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "WJ8XtrEyzdd2CAXI7Jc9+0Pzv15B/UYWl+O/UC/UQN7dkHGhhJujNbj+kTrMIo9hmmnnUD+pcpW4DjUW5ToxAA=="
   }
 }
