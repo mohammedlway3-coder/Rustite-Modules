@@ -17,13 +17,8 @@
     "full": {
       "path": "releases/1.1.0/markdown-desk-1.1.0.zip",
       "sizeBytes": 1045,
-      "sha256": "84dbb6dd5a8d6fa966720cb25e37fd37415fbce9c5e2fcbf17c309e7ea2cdb38",
+      "sha256": "a86a018e447846291a49aa427ba4c5492bfb7c09ac07ef8cc02e5d1a3224bb44",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.markdown-desk/releases/1.1.0/markdown-desk-1.1.0.zip"
     }
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "xIcwRDoc2l5goF92T6+BDkhnuA5hVjDYXjeOVLSe9fQmAe2pJI2WNmqShlPDdqCP1bQSF7wLG8l/0a8BE4cECQ=="
   }
 }

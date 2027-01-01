@@ -16,14 +16,9 @@
   "artifacts": {
     "full": {
       "path": "releases/1.1.0/color-studio-1.1.0.zip",
-      "sizeBytes": 1179,
-      "sha256": "c602c7ed048083e203515ef60d54de4852e2e7600babf4c09b10a9a7b300653a",
+      "sizeBytes": 1173,
+      "sha256": "48715a15d98db8c1b02432c1d7838de8b6c5436b5f00ae12d4b7f8a634fab4d5",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.color-studio/releases/1.1.0/color-studio-1.1.0.zip"
     }
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "R7HOnWCyRq4VvSn98hMKBa78tHCEMDO4WqThgp9diC6R0oA7arnoOx1/CBnCXIu/z3hAKmQq/9mrAvnf3yUJDw=="
   }
 }
