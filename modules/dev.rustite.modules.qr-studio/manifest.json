@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.rustite.modules.qr-studio",
+  "name": "QR Studio",
+  "version": "1.0.0",
+  "description": "Generate QR codes locally and scan QR codes with the camera.",
+  "license": "Apache-2.0",
+  "componentType": "android_app",
+  "publisher": {
+    "displayName": "Rustite"
+  },
+  "compatibility": {
+    "minRustiteVersionCode": 22,
+    "minAndroidApi": 26
+  },
+  "artifacts": {
+    "full": {
+      "path": "releases/1.0.0/qr-studio-1.0.0.apk",
+      "sizeBytes": 900501,
+      "sha256": "ccd9c63753c97dbb47a18716a6272b0d8c28bd15ed9fb7ad57da09d2a9b98918",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.qr-studio/releases/1.0.0/qr-studio-1.0.0.apk"
+    }
+  },
+  "android": {
+    "packageName": "dev.rustite.companion.qrstudio",
+    "versionCode": 13,
+    "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  }
+}

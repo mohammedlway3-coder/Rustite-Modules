@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.rustite.modules.file-pilot",
+  "name": "File Pilot",
+  "version": "1.0.0",
+  "description": "Select files through Android's system picker and share selected file URIs.",
+  "license": "Apache-2.0",
+  "componentType": "android_app",
+  "publisher": {
+    "displayName": "Rustite"
+  },
+  "compatibility": {
+    "minRustiteVersionCode": 22,
+    "minAndroidApi": 26
+  },
+  "artifacts": {
+    "full": {
+      "path": "releases/1.0.0/file-pilot-1.0.0.apk",
+      "sizeBytes": 630025,
+      "sha256": "3ead23b10409fab8aba64d1f9983a56a86fb52f24d681ae2d29f1fc427c75d94",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.file-pilot/releases/1.0.0/file-pilot-1.0.0.apk"
+    }
+  },
+  "android": {
+    "packageName": "dev.rustite.companion.filepilot",
+    "versionCode": 13,
+    "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  }
+}
