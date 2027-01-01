@@ -25,5 +25,10 @@
     "packageName": "dev.rustite.companion.voicenotes",
     "versionCode": 13,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "WJ8XtrEyzdd2CAXI7Jc9+0Pzv15B/UYWl+O/UC/UQN7dkHGhhJujNbj+kTrMIo9hmmnnUD+pcpW4DjUW5ToxAA=="
   }
 }

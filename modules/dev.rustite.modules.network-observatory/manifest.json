@@ -25,5 +25,10 @@
     "packageName": "dev.rustite.companion.networkobservatory",
     "versionCode": 13,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "D0WYG6AjG/7FDLxVyicI0oNZYM6nY+RUGETrba3L826ObmDIA5JqqhqlT8fgv6bfH4t3pR9BcsKk/zCjxfN9Aw=="
   }
 }

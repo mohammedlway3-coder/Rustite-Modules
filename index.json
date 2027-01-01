@@ -22,6 +22,31 @@
       "manifestSha256": "ca809bd44637e687439a747c4a24760502578d8e12c3b0f9790bbb18ab4a4100"
     },
     {
+      "id": "dev.rustite.modules.device-observatory",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.device-observatory/manifest.json",
+      "manifestSha256": "270923007834e18f76d6780e9bda50611d4664f31ee84b33849c17f0efc18d9b"
+    },
+    {
+      "id": "dev.rustite.modules.file-pilot",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.file-pilot/manifest.json",
+      "manifestSha256": "9411a73de46af97f20df3a0d8d40396a7b1e7672614666534bea958f429f3155"
+    },
+    {
+      "id": "dev.rustite.modules.network-observatory",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.network-observatory/manifest.json",
+      "manifestSha256": "c5cfb51e87e6023c709317e1e27a04fe2d5a71250b3ac46fa8d0627ee078dc51"
+    },
+    {
+      "id": "dev.rustite.modules.qr-studio",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.qr-studio/manifest.json",
+      "manifestSha256": "5d288c0fdd7ac4c3057ac57b4a6651cf5e99ad7ed38547e02c60c109ee94c5f9"
+    },
+    {
+      "id": "dev.rustite.modules.voice-notes",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.voice-notes/manifest.json",
+      "manifestSha256": "e3d97f6dff060ea08ba5c40b75ceb138a527873d32496f1604a62807d26a31c3"
+    },
+    {
       "id": "dev.rustite.unit-lab",
       "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.unit-lab/manifest.json",
       "manifestSha256": "da2bb4957757d44b1032f79dc78590e683eca87bcfd5d8508c5ed967531e17dd"
@@ -30,6 +55,6 @@
   "signature": {
     "algorithm": "Ed25519",
     "keyId": "rustite-marketplace-2026-12",
-    "value": "SIXiW8b0Grmfj1Cuqi0al+AAo/TKmHWlESAeFIArPpnwRrdcJjZ6cF5YO8xDkxip8zMiN2xM12eCRpiUw1SaDw=="
+    "value": "+yF8YP7zm+gn2X/wLXILhQRH5IPOYEWixfXfMlUaHaKmTEATRJ3Ge355Tv5/dzHzVtaiTK12lXFXM5PgVT6VCw=="
   }
 }

@@ -25,5 +25,10 @@
     "packageName": "dev.rustite.companion.qrstudio",
     "versionCode": 13,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "ZOL8UD7vVvHsoOdMqjAiWM8SAc6r4Y8Wvxzxw/wCRpH/VRh0VPZH2ddkUHxpOmhH/Sw1ItUf+/x3aBlyr8U9BA=="
   }
 }
