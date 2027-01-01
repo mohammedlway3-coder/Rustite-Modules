@@ -6,6 +6,7 @@ import json
 import os
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 import validate_modules as vm
 
@@ -47,6 +48,29 @@ class ValidateModulesTests(unittest.TestCase):
         write_module(self.modules, "dev.example.tool")
         self.assertEqual(vm.validate_all(self.modules), 1)
 
+    def test_valid_web_component_passes(self):
+        folder, manifest = write_module(self.modules, "dev.example.webtool")
+        rel = Path("releases/1.0.0/webtool-1.0.0.zip")
+        artifact = folder / rel
+        artifact.unlink()
+        with zipfile.ZipFile(artifact, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
+            bundle.writestr("index.html", "<!doctype html><title>Test</title>")
+        manifest["componentType"] = "web_component"
+        manifest.pop("android")
+        raw = artifact.read_bytes()
+        manifest["artifacts"]["full"].update({
+            "path": rel.as_posix(),
+            "sizeBytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "url": f"https://raw.githubusercontent.com/{vm.OWNER}/{vm.REPO}/{vm.BRANCH}/modules/dev.example.webtool/{rel.as_posix()}",
+        })
+        (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        self.assertEqual(vm.validate_all(self.modules), 1)
+
+    def test_web_component_rejects_android_metadata(self):
+        write_module(self.modules, "dev.example.webandroid", componentType="web_component")
+        with self.assertRaises(SystemExit):
+            vm.validate_all(self.modules)
     def test_rejects_bool_and_float_integers(self):
         write_module(self.modules, "dev.example.badint",
                      compatibility={"minRustiteVersionCode": True, "minAndroidApi": 26})
@@ -101,6 +125,7 @@ class ValidateModulesTests(unittest.TestCase):
 
     def test_module_schema_allows_signed_manifests(self):
         schema = json.loads((vm.ROOT / "module.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(schema["properties"]["componentType"]["enum"], ["android_app", "web_component"])
         signature = schema["properties"]["signature"]
         self.assertEqual(signature["type"], "object")
         self.assertEqual(set(signature["required"]), {"algorithm", "keyId", "value"})
