@@ -92,8 +92,10 @@ jobs:
            ("voice-notes","dev.rustite.modules.voice-notes","dev.rustite.companion.voicenotes","Voice Notes","Record and play audio notes stored in app-private storage."),
            ("network-observatory","dev.rustite.modules.network-observatory","dev.rustite.companion.networkobservatory","Network Observatory","Read-only active network and connectivity snapshot.")]
           for slug,mid,pkg,name,desc in apps:
-           apk=Path(f"module-sources/companions/{slug}/build/outputs/apk/release/app-release.apk")
-           if not apk.is_file(): raise SystemExit(f"Missing signed APK: {apk}")
+           apk_dir=Path(f"module-sources/companions/{slug}/build/outputs/apk/release")
+           candidates=sorted(apk_dir.glob("*.apk"))
+           if len(candidates) != 1: raise SystemExit(f"Expected one signed APK in {apk_dir}, found {len(candidates)}")
+           apk=candidates[0]
            dest=Path("modules")/mid/"releases"/v; dest.mkdir(parents=True,exist_ok=True)
            fn=f"{slug}-{v}.apk"; target=dest/fn; target.write_bytes(apk.read_bytes())
            m={"schemaVersion":1,"id":mid,"name":name,"version":v,"description":desc,"license":"Apache-2.0","componentType":"android_app","publisher":{"displayName":"Rustite"},"compatibility":{"minRustiteVersionCode":22,"minAndroidApi":26},"artifacts":{"full":{"path":f"releases/{v}/{fn}","sizeBytes":target.stat().st_size,"sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"url":f"https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/{mid}/releases/{v}/{fn}"}},"android":{"packageName":pkg,"versionCode":code,"signingCertificateSha256":cert}}
