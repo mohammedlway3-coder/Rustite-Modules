@@ -23,11 +23,11 @@ jobs:
           from pathlib import Path
           version = "1.1.0"
           modules = [
-            ("dev.rustite.markdown-desk", "markdown-desk", "Markdown Desk", "Offline Markdown editor with live text preview and Markdown export."),
-            ("dev.rustite.json-workshop", "json-workshop", "JSON Workshop", "Offline JSON validation, formatting, and minification."),
-            ("dev.rustite.unit-lab", "unit-lab", "UnitLab", "Offline length, mass, and temperature conversion."),
-            ("dev.rustite.color-studio", "color-studio", "Color Studio", "Local color palette generation and CSS variable export."),
-            ("dev.rustite.focus-deck", "focus-deck", "Focus Deck", "Local focus timer and lightweight task list.")
+            ("dev.rustite.markdown-desk", "markdown-desk", "Markdown Desk", "Offline Markdown editor with live preview, Markdown export, and an approved action to send the document to Rustite's clipboard."),
+            ("dev.rustite.json-workshop", "json-workshop", "JSON Workshop", "Offline JSON validation, formatting, and minification with an approved action to send formatted JSON to Rustite's clipboard."),
+            ("dev.rustite.unit-lab", "unit-lab", "UnitLab", "Offline length, mass, and temperature conversion with an approved action to send conversion results to Rustite's clipboard."),
+            ("dev.rustite.color-studio", "color-studio", "Color Studio", "Local color palette generation and CSS variable export, including sending generated CSS variables to Rustite's clipboard."),
+            ("dev.rustite.focus-deck", "focus-deck", "Focus Deck", "Local focus timer and task list with an action to send a focus summary to Rustite's clipboard.")
           ]
           for component_id, slug, name, description in modules:
             source = Path("module-sources/html") / component_id / "index.html"
