@@ -17,18 +17,13 @@
     "full": {
       "path": "releases/1.1.0/network-observatory-1.1.0.apk",
       "sizeBytes": 630621,
-      "sha256": "6d75b150227be49e30aced5ff075baadaf52cae5048ada2075349f7dc2ac9ebf",
+      "sha256": "da0c5af692574248e005eb3e984e682c31802bea5c8712730b38e1047db0f618",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.network-observatory/releases/1.1.0/network-observatory-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.networkobservatory",
-    "versionCode": 24,
+    "versionCode": 27,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "1Iux4oF/rULawsZaDnWxtGuOmjxUnV1q/iHIgeKZmHxvttO6hRhOLli8YxL19aaGlsClNxRJnlAH1DUYPMjMBw=="
   }
 }
