@@ -20,5 +20,10 @@
       "sha256": "48715a15d98db8c1b02432c1d7838de8b6c5436b5f00ae12d4b7f8a634fab4d5",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.color-studio/releases/1.1.0/color-studio-1.1.0.zip"
     }
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "ZoiqXNC8W8bK9TcxQfp+ssxYew7fqFkd4MUap1KajsricvxH4yCZ4k/Vq7Q+yQknDgd7PF/18fE966Z4vuyXAQ=="
   }
 }

@@ -20,5 +20,10 @@
       "sha256": "a86a018e447846291a49aa427ba4c5492bfb7c09ac07ef8cc02e5d1a3224bb44",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.markdown-desk/releases/1.1.0/markdown-desk-1.1.0.zip"
     }
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "9q6HQmr7otHHKKKzAfc6PdH1Ztsi7H2ovTw6iAh5155bAQnqKWGZVo0llxxbEfzRUPz6JDx1e+fv/DZY0FO6CA=="
   }
 }
