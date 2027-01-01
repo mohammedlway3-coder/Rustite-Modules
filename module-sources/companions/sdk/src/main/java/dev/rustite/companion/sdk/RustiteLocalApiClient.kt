@@ -1,0 +1,56 @@
+package dev.rustite.companion.sdk
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.ServiceConnection
+import android.os.IBinder
+import android.os.Parcel
+import org.json.JSONObject
+import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
+
+/** Rustite Local API Binder client. Invoke from a worker thread; retry after approval_required. */
+class RustiteLocalApiClient(private val context: Context) {
+    fun request(service: String, params: JSONObject = JSONObject()): JSONObject {
+        require(service == "component.list") { "This SDK release exposes component.list only" }
+        val latch = CountDownLatch(1)
+        val remote = AtomicReference<IBinder?>()
+        val connection = object : ServiceConnection {
+            override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
+                remote.set(binder)
+                latch.countDown()
+            }
+            override fun onServiceDisconnected(name: ComponentName?) { remote.set(null) }
+        }
+        val intent = Intent("dev.rustite.action.LOCAL_API").setPackage("dev.rustite.browser")
+        if (!context.bindService(intent, connection, Context.BIND_AUTO_CREATE))
+            return JSONObject().put("ok", false).put("error", "rustite_unavailable")
+        try {
+            if (!latch.await(5, TimeUnit.SECONDS))
+                return JSONObject().put("ok", false).put("error", "bind_timeout")
+            val payload = JSONObject().put("protocol", "rustite.local.v1")
+                .put("requestId", UUID.randomUUID().toString())
+                .put("service", service).put("params", params)
+            val data = Parcel.obtain()
+            val reply = Parcel.obtain()
+            try {
+                data.writeInterfaceToken("dev.rustite.localapi.companion")
+                data.writeString(payload.toString())
+                val binder = remote.get()
+                    ?: return JSONObject().put("ok", false).put("error", "service_disconnected")
+                if (!binder.transact(IBinder.FIRST_CALL_TRANSACTION + 41, data, reply, 0))
+                    return JSONObject().put("ok", false).put("error", "transaction_rejected")
+                reply.readException()
+                return JSONObject(reply.readString().orEmpty())
+            } finally {
+                data.recycle()
+                reply.recycle()
+            }
+        } finally {
+            context.unbindService(connection)
+        }
+    }
+}

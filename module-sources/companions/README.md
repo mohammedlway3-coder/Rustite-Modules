@@ -16,6 +16,14 @@ gradle testDebugUnitTest assembleDebug --no-daemon
 
 QR Studio uses ZXing Android Embedded from Maven Central.
 
-## Rustite integration status
+## Rustite Local API
 
-These apps currently work as standalone Android companions. Rustite's authenticated Android IPC transport, package/signing-certificate verification, and user-grant UI are not yet shipped. They therefore do not claim Local API connectivity. Do not publish these APKs to Marketplace until Rustite can verify and approve their component identity and grant scoped Local API sessions.
+A shared Binder client source is provided in `sdk/src/main/java/dev/rustite/companion/sdk/RustiteLocalApiClient.kt`. It binds only to Rustite's explicit package and action, performs a bounded synchronous Binder transaction, and currently exposes only `component.list`. Call it from a worker thread. The first call can return `approval_required`; retry after the Rustite approval screen.
+
+Companion apps must declare:
+
+```xml
+<uses-permission android:name="dev.rustite.permission.LOCAL_API" />
+```
+
+The permission is signature-protected. APKs must be signed with the same protected signing identity as Rustite. The SDK source is not yet wired as a Gradle dependency into each app module, and signed Marketplace component manifests are not yet published. Do not distribute these companion APKs as Local API-enabled releases until both steps and end-to-end tests are complete.
