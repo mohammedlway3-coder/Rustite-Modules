@@ -1,5 +1,8 @@
 name: Build Rustite companion apps
 on:
+  push:
+    branches: [main]
+    paths: ["module-sources/companions/**", ".github/workflows/build-companion-apps.yml"]
   workflow_dispatch:
     inputs:
       version:
@@ -32,7 +35,7 @@ jobs:
       - working-directory: module-sources/companions
         run: gradle testDebugUnitTest assembleDebug --no-daemon
   build:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     permissions: { contents: write, pull-requests: write }
     runs-on: ubuntu-latest
     steps:
@@ -65,8 +68,8 @@ jobs:
       - name: Build signed APKs
         working-directory: module-sources/companions
         env:
-          V: ${{ inputs.version }}
-          C: ${{ inputs.version_code }}
+          V: ${{ inputs.version || '1.0.0' }}
+          C: ${{ inputs.version_code || github.run_number }}
         run: gradle testDebugUnitTest assembleRelease --no-daemon -PmoduleVersion="$V" -PmoduleVersionCode="$C"
       - name: Prepare artifacts and manifests
         env:
