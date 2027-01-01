@@ -2,14 +2,34 @@
   "schemaVersion": 1,
   "components": [
     {
-      "id": "dev.rustite.calculator",
-      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.calculator/manifest.json",
-      "manifestSha256": "4cb13a302cb2f1a3073d2ce0d43872ecce80ade6505aaae71a13601025a43a48"
+      "id": "dev.rustite.color-studio",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.color-studio/manifest.json",
+      "manifestSha256": "7cc1bf1c45f44efc73739fefae470bcf81903a30d6ee422e00acaa83d117d78a"
+    },
+    {
+      "id": "dev.rustite.focus-deck",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.focus-deck/manifest.json",
+      "manifestSha256": "608432d66dfa46f741651a53582c0dbb94138df040af3fb18123521d6791434e"
+    },
+    {
+      "id": "dev.rustite.json-workshop",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.json-workshop/manifest.json",
+      "manifestSha256": "ab4f4dfcf35e6e06511ff2a03ad2815eaf16918b850d38c80853b8e74ab8d26f"
+    },
+    {
+      "id": "dev.rustite.markdown-desk",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.markdown-desk/manifest.json",
+      "manifestSha256": "ca809bd44637e687439a747c4a24760502578d8e12c3b0f9790bbb18ab4a4100"
+    },
+    {
+      "id": "dev.rustite.unit-lab",
+      "manifestUrl": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.unit-lab/manifest.json",
+      "manifestSha256": "da2bb4957757d44b1032f79dc78590e683eca87bcfd5d8508c5ed967531e17dd"
     }
   ],
   "signature": {
     "algorithm": "Ed25519",
     "keyId": "rustite-marketplace-2026-12",
-    "value": "2xcQQIzJnRmqwp6tJ0vmtFdLQqx0UvVtvM/a2vIABOGCzFV/lJw2+FnrlfEju98OjMJdj2zFizvhAPeCb1ozCA=="
+    "value": "SIXiW8b0Grmfj1Cuqi0al+AAo/TKmHWlESAeFIArPpnwRrdcJjZ6cF5YO8xDkxip8zMiN2xM12eCRpiUw1SaDw=="
   }
 }

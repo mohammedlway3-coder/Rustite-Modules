@@ -20,5 +20,10 @@
       "sha256": "8ac73e70a35f20dbb6c6f7b21768c2ed2f98882ab7be5e6609dfd0bd26f8a708",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.json-workshop/releases/1.0.0/json-workshop-1.0.0.zip"
     }
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "8RRMdKXvkH7a7Y2G1dXYjMbMq6hVFaMX+8I4X26p6D4ddIc8He0aKoAbyWQ9WMZ1DwCx6WL1tHoc0M6f/+6jAQ=="
   }
 }

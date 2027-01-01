@@ -20,5 +20,10 @@
       "sha256": "44e1899b343a96eb41131960a7816dec68272ae41673ac6a8700e7feea5a7254",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.focus-deck/releases/1.0.0/focus-deck-1.0.0.zip"
     }
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "rustite-marketplace-2026-12",
+    "value": "7adLLctLuiZYzr5//wnxlLQ7bzyozRNwdez/kVeRBpzzQwzubqlRM1mflcoIR0PL9gVVsa2YtV3DQ3HcyzM2Ag=="
   }
 }
