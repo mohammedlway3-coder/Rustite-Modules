@@ -17,13 +17,8 @@
     "full": {
       "path": "releases/1.1.0/json-workshop-1.1.0.zip",
       "sizeBytes": 912,
-      "sha256": "999e222190e49100b8b6918159b517ebcb769728f28def421c39af27698988d1",
+      "sha256": "00849735bc2400cf1661bae8802a682c160402c8d8754427ad71757c1aec7af6",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.json-workshop/releases/1.1.0/json-workshop-1.1.0.zip"
     }
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "I0xVry/YzlravE7fv/+vyr97+BFX8Sm15DElQXdQOY6fESSUQpvUJiHNb9X8jLu3SDdzJjujz7Uf8kO6r1FKAw=="
   }
 }
