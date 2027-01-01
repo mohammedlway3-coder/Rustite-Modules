@@ -1,5 +1,6 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
+    sourceSets.getByName("main").java.srcDir("../sdk/src/main/java")
  namespace = "dev.rustite.companion.deviceobservatory"
  compileSdk = 35
  defaultConfig { applicationId = "dev.rustite.companion.deviceobservatory"; minSdk = 26; targetSdk = 35; versionCode = providers.gradleProperty("moduleVersionCode").orNull?.toInt() ?: 1; versionName = providers.gradleProperty("moduleVersion").orNull ?: "1.0.0" }
