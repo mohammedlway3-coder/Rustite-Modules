@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "dev.rustite.unit-lab",
   "name": "UnitLab",
-  "version": "1.0.0",
-  "description": "Offline length, mass, and temperature conversion.",
+  "version": "1.1.0",
+  "description": "Offline length, mass, and temperature conversion with an approved action to send conversion results to Rustite's clipboard.",
   "license": "Apache-2.0",
   "componentType": "web_component",
   "publisher": {
@@ -15,15 +15,10 @@
   },
   "artifacts": {
     "full": {
-      "path": "releases/1.0.0/unit-lab-1.0.0.zip",
-      "sizeBytes": 1332,
-      "sha256": "af3d8a3a9cbbe8f1764776252927a9bf398c6d48b79fbd920d5ba08dbf0fe327",
-      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.unit-lab/releases/1.0.0/unit-lab-1.0.0.zip"
+      "path": "releases/1.1.0/unit-lab-1.1.0.zip",
+      "sizeBytes": 1215,
+      "sha256": "4496d967f90d523f7d0e09fcdbba5abd6e404ad88c68559f6795a26a5220b783",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.unit-lab/releases/1.1.0/unit-lab-1.1.0.zip"
     }
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "JDnbzEy3R7pxCyIW7lVNqV9ASfAKFJXeMdUExWu5CAIZz4FuirefqirVwrbnvrNALiU3cU+Trgdg+xDjqs5EAw=="
   }
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "dev.rustite.markdown-desk",
   "name": "Markdown Desk",
-  "version": "1.0.0",
-  "description": "Offline Markdown editor with live text preview and Markdown export.",
+  "version": "1.1.0",
+  "description": "Offline Markdown editor with live preview, Markdown export, and an approved action to send the document to Rustite's clipboard.",
   "license": "Apache-2.0",
   "componentType": "web_component",
   "publisher": {
@@ -15,15 +15,10 @@
   },
   "artifacts": {
     "full": {
-      "path": "releases/1.0.0/markdown-desk-1.0.0.zip",
-      "sizeBytes": 1175,
-      "sha256": "e1b8e3a8514930c132c943c5d147949e7d71f0ab09807d60c4744abfb1ffbad0",
-      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.markdown-desk/releases/1.0.0/markdown-desk-1.0.0.zip"
+      "path": "releases/1.1.0/markdown-desk-1.1.0.zip",
+      "sizeBytes": 1045,
+      "sha256": "84dbb6dd5a8d6fa966720cb25e37fd37415fbce9c5e2fcbf17c309e7ea2cdb38",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.markdown-desk/releases/1.1.0/markdown-desk-1.1.0.zip"
     }
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "2969lWItXk84k6bYTl41re13LSGx6Y1G+DWeBvNKubpw0eXa+a+O02k6NCoY5AXzAxT2YkMd1nPK9A2to6aLBg=="
   }
 }
