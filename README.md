@@ -1,85 +1,64 @@
 # Rustite Modules
 
-The official module repository for the [Rustite Android browser](https://github.com/mohammedlway3-coder/Rustite). It contains lightweight HTML extensions and native Android companion apps that connect to Rustite through its permission-controlled Local API.
+The official extension and companion-app ecosystem for the [Rustite Android browser](https://github.com/mohammedlway3-coder/Rustite).
 
-## The ecosystem
+Rustite modules are not generic downloads. HTML extensions run inside Rustite's restricted extension host. Native companion apps use Rustite's authenticated, permission-controlled Android Binder API.
 
-### HTML extensions
+## Five HTML extensions
 
-HTML extensions run **inside Rustite**, in its private, restricted WebView host. They are not ordinary HTML files intended to open in Chrome or a generic viewer.
+- **Markdown Desk**: edit and preview Markdown, export a file, or send the document to Rustite's clipboard.
+- **JSON Workshop**: validate, format, and minify JSON, then send formatted JSON to Rustite.
+- **UnitLab**: convert length, mass, and temperature, then send the conversion result to Rustite.
+- **Color Studio**: build palettes and send generated CSS variables to Rustite.
+- **Focus Deck**: manage a focus timer and task list, then send a focus summary to Rustite.
 
-The initial extension collection includes:
+All five run locally inside Rustite. No Chrome handoff, third-party HTML viewer, or remote JavaScript dependency is needed.
 
-- **Markdown Desk**: write and preview Markdown, then export a `.md` file.
-- **JSON Workshop**: validate, format, and minify JSON.
-- **UnitLab**: convert length, mass, and temperature.
-- **Color Studio**: generate palettes and export CSS variables.
-- **Focus Deck**: use a focus timer and lightweight task list.
+## Five Android companion apps
 
-The extensions are self-contained and do not need remote libraries or services. Rustite validates the archive hash and extracts the bundle into private app storage before launching its root `index.html`.
+- **Device Observatory** compares its device snapshot with Rustite's host-device information.
+- **QR Studio** scans QR codes and can open a scanned website directly in a Rustite tab.
+- **File Pilot** selects a file using Android's system picker and asks Rustite to share it.
+- **Voice Notes** records private audio notes and can send the latest recording to Rustite's share sheet.
+- **Network Observatory** compares its network snapshot with Rustite's host network status.
 
-### Native companion apps
+## Local API
 
-Native companions are reserved for Android capabilities that benefit from a separate app:
+The shared component API is a permission broker, not an unrestricted localhost server. The current modules demonstrate:
 
-- **Device Observatory**: read-only device, Android version, battery, and memory snapshot.
-- **QR Studio**: generate QR codes locally and scan them with the camera.
-- **File Pilot**: select files through Android's system picker and share selected URIs.
-- **Voice Notes**: record and play notes stored in app-private storage.
-- **Network Observatory**: read-only network connectivity snapshot.
+| Service | Purpose |
+|---|---|
+| `browser.open` | Open a validated HTTP(S) URL in a Rustite tab or Void |
+| `component.list` | Discover installed Rustite components |
+| `device.info.read` | Read Rustite's host-device model and Android version |
+| `network.status.read` | Read connection transport and validated-internet state |
+| `clipboard.write` | Send component-generated text to the Android clipboard |
+| `file.share` | Open Android's share sheet for a selected content URI |
 
-Each companion includes a Rustite connection panel. The shared SDK currently demonstrates:
-- `component.list`: list installed Rustite companion apps and HTML extensions.
-- `browser.open`: request that Rustite open an HTTP or HTTPS URL in a regular browser tab.
+Each capability is separately approved by the user and receives a short-lived, component-scoped grant. The broker does not read clipboard contents, inspect network traffic, or scan arbitrary files. File-sharing components grant Rustite temporary read access only to the URI the user selected.
 
-Each capability requires explicit approval in Rustite. Companion APKs must be signed with the protected shared signing identity so Android's signature-level Local API permission can authenticate them.
+See the [Local API developer contract](https://github.com/mohammedlway3-coder/Rustite/blob/main/docs/developer/LOCAL_API.md) and [contribution guide](CONTRIBUTING.md).
 
-## Local API and developer integration
+## Build and publishing
 
-Rustite's Local API is a broker, not an unrestricted localhost server. It uses component-scoped, short-lived grants and capability checks. HTML extensions receive a main-frame, origin-scoped JavaScript bridge. Android companions use authenticated Binder IPC.
+- HTML source changes trigger versioned ZIP packaging and a Marketplace publication pull request.
+- Companion source changes trigger signed APK builds using the protected shared Android signing identity.
+- After publication PRs are reviewed and merged, the protected Ed25519 workflow validates module artifacts, signs manifests, and rebuilds the Marketplace index.
 
-The current public SDK source is in `module-sources/companions/sdk/`. See the [Local API developer contract](https://github.com/mohammedlway3-coder/Rustite/blob/main/docs/developer/LOCAL_API.md) for request envelopes, security boundaries, and implementation status.
-
-The currently enabled APIs are intentionally narrow. File sharing, device data APIs, and production component-to-component service registrations are not yet enabled.
+The repository does not contain private signing keys. Contributors must never submit keys, passwords, tokens, or personal data.
 
 ## Repository layout
 
 ```
 index.json
-modules/<publisher>.<module-id>/
+modules/<component-id>/
   manifest.json
   releases/<version>/<artifact>
-
 module-sources/
   html/<component-id>/index.html
   companions/
-    <app-module>/
+    <companion-app>/
     sdk/
 ```
 
-The Marketplace index and manifests are signed by the repository's protected Ed25519 signing workflow. Contributors must not modify signatures or submit private signing material.
-
-## Build and publishing
-
-- HTML extensions are packaged into ZIP bundles and a publication pull request is created automatically.
-- Companion apps are built as signed APKs with the protected shared Android signing key. A publication pull request is created with the APKs and their manifests.
-- After a publication PR is reviewed and merged, the signing workflow validates the modules, signs their manifests, and regenerates `index.json`.
-
-For native companion development, use JDK 17, Gradle 8.9, and Android SDK platform 35:
-
-```sh
-cd module-sources/companions
-gradle testDebugUnitTest assembleDebug --no-daemon
-```
-
-For the submission contract, see [CONTRIBUTING.md](CONTRIBUTING.md). Validation checks manifest fields, canonical artifact URLs, file sizes, SHA-256 hashes, signatures, and safe HTML ZIP contents.
-
-## Security notes
-
-- Never commit private keys, passwords, access tokens, or personal data.
-- Do not add symlinks or path-traversal entries to HTML archives.
-- HTML extensions have no arbitrary network access in Rustite's restricted host.
-- Android companion IPC requires the shared signing identity and explicit capability approval.
-- A valid signature proves provenance and integrity, not that a component is harmless. Review each module before installing it.
-
-The repository-level GPL-3.0 license covers repository infrastructure and documentation where applicable. Each module declares its own license in its manifest.
+The source is provided for review and contribution. A valid Marketplace signature proves approved provenance and artifact integrity, not that software is harmless. Review each module's source and permissions before installing it.
