@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "dev.rustite.modules.device-observatory",
   "name": "Device Observatory",
-  "version": "1.0.0",
-  "description": "Read-only device, Android version, battery and memory snapshot.",
+  "version": "1.1.0",
+  "description": "Compare this device's read-only hardware and Android snapshot with Rustite's host-device information through the approved Local API.",
   "license": "Apache-2.0",
   "componentType": "android_app",
   "publisher": {
@@ -15,20 +15,15 @@
   },
   "artifacts": {
     "full": {
-      "path": "releases/1.0.0/device-observatory-1.0.0.apk",
-      "sizeBytes": 629837,
-      "sha256": "0888a6ecd62dc45b1763a5911ba30c05679527da485ec7f114ae207674f20496",
-      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.device-observatory/releases/1.0.0/device-observatory-1.0.0.apk"
+      "path": "releases/1.1.0/device-observatory-1.1.0.apk",
+      "sizeBytes": 630517,
+      "sha256": "0d7807ab07c6af4e9206301860fe98f838c234d2f1097831ebe49e3de77a8406",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.device-observatory/releases/1.1.0/device-observatory-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.deviceobservatory",
-    "versionCode": 13,
+    "versionCode": 24,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "ELlqVLLOJb8t8w5sQiO5EZOWeBHcguuHXCLsVmK/zGwEMugI3RFsChA8OrTcuXok6rg+8xeOixGTPDq7vibmAQ=="
   }
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "dev.rustite.modules.file-pilot",
   "name": "File Pilot",
-  "version": "1.0.0",
-  "description": "Select files through Android's system picker and share selected file URIs.",
+  "version": "1.1.0",
+  "description": "Select files through Android's system picker and send a user-selected file to Rustite's Android share sheet.",
   "license": "Apache-2.0",
   "componentType": "android_app",
   "publisher": {
@@ -15,20 +15,15 @@
   },
   "artifacts": {
     "full": {
-      "path": "releases/1.0.0/file-pilot-1.0.0.apk",
-      "sizeBytes": 630025,
-      "sha256": "3ead23b10409fab8aba64d1f9983a56a86fb52f24d681ae2d29f1fc427c75d94",
-      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.file-pilot/releases/1.0.0/file-pilot-1.0.0.apk"
+      "path": "releases/1.1.0/file-pilot-1.1.0.apk",
+      "sizeBytes": 630553,
+      "sha256": "780d6737a5514f2c00905aa27a99e38a26db821935d2f8993f887252218a4abc",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.file-pilot/releases/1.1.0/file-pilot-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.filepilot",
-    "versionCode": 13,
+    "versionCode": 24,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "5xdvarajgDRdwlW879oXFz83I2roTavFhWrtkSDdH98mJrXla7qp1TjUf4BQYoV9feGTXPY+J3oSXwHho3Z5Ag=="
   }
 }

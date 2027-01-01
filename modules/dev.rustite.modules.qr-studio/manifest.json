@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "dev.rustite.modules.qr-studio",
   "name": "QR Studio",
-  "version": "1.0.0",
-  "description": "Generate QR codes locally and scan QR codes with the camera.",
+  "version": "1.1.0",
+  "description": "Generate and scan QR codes locally, then open scanned website links directly in Rustite.",
   "license": "Apache-2.0",
   "componentType": "android_app",
   "publisher": {
@@ -15,20 +15,15 @@
   },
   "artifacts": {
     "full": {
-      "path": "releases/1.0.0/qr-studio-1.0.0.apk",
-      "sizeBytes": 900501,
-      "sha256": "ccd9c63753c97dbb47a18716a6272b0d8c28bd15ed9fb7ad57da09d2a9b98918",
-      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.qr-studio/releases/1.0.0/qr-studio-1.0.0.apk"
+      "path": "releases/1.1.0/qr-studio-1.1.0.apk",
+      "sizeBytes": 902049,
+      "sha256": "d3fd2ffe85ca6f5dad28bef6d224bef34f8ef20680cbc6d4f9166fe87c709df8",
+      "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.qr-studio/releases/1.1.0/qr-studio-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.qrstudio",
-    "versionCode": 13,
+    "versionCode": 24,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "ZOL8UD7vVvHsoOdMqjAiWM8SAc6r4Y8Wvxzxw/wCRpH/VRh0VPZH2ddkUHxpOmhH/Sw1ItUf+/x3aBlyr8U9BA=="
   }
 }
