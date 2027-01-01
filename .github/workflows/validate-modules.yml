@@ -7,6 +7,7 @@ on:
     paths:
       - "modules/**"
       - "module-sources/calculator/**"
+      - "module-sources/companions/**"
       - ".github/workflows/build-calculator-module.yml"
       - "module.schema.json"
       - "index.schema.json"
@@ -18,6 +19,7 @@ on:
     branches: [main]
     paths:
       - "modules/**"
+      - "module-sources/companions/**"
       - "module.schema.json"
       - "index.schema.json"
       - "publisher-public-key.txt"
@@ -40,22 +42,28 @@ jobs:
       - name: Validate module manifests and artifacts
         run: python tools/validate_modules.py
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
-        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts', 'module-sources/companions/settings.gradle.kts') != ''
         with:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts', 'module-sources/companions/settings.gradle.kts') != ''
         with:
           gradle-version: "8.9"
       - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
-        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts', 'module-sources/companions/settings.gradle.kts') != ''
         with:
           packages: platform-tools
-      - name: Compile calculator module
-        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
-        working-directory: module-sources/calculator
+      - name: Install Android SDK
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts', 'module-sources/companions/settings.gradle.kts') != ''
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-          gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon
+      - name: Compile calculator module
+        if: hashFiles('module-sources/calculator/app/build.gradle.kts') != ''
+        working-directory: module-sources/calculator
+        run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon
+      - name: Compile Android companion apps
+        if: hashFiles('module-sources/companions/settings.gradle.kts') != ''
+        working-directory: module-sources/companions
+        run: gradle testDebugUnitTest assembleDebug --no-daemon
