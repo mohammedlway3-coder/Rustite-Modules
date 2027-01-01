@@ -18,7 +18,7 @@ All five run locally inside Rustite. No Chrome handoff, third-party HTML viewer,
 
 - **Device Observatory** compares its device snapshot with Rustite's host-device information.
 - **QR Studio** scans QR codes and can open a scanned website directly in a Rustite tab.
-- **File Pilot** selects a file using Android's system picker and asks Rustite to share it.
+- **File Pilot** selects files, receives files from other companions through Android's share sheet, and can send selected files through Rustite.
 - **Voice Notes** records private audio notes and can send the latest recording to Rustite's share sheet.
 - **Network Observatory** compares its network snapshot with Rustite's host network status.
 
