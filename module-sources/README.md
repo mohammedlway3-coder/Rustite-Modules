@@ -1,23 +1,42 @@
 # Rustite component source workspace
 
-This workspace contains the first five HTML extensions and five Android companion apps for the Rustite ecosystem.
+This workspace contains five Rustite-only HTML extensions and five native Android companion apps. The Local API examples are now tied to the actual job of each component.
 
 ## HTML extensions
 
-- **Markdown Desk**: live Markdown preview and Markdown export.
-- **JSON Workshop**: JSON validation, formatting, and minification.
-- **UnitLab**: offline length, mass, and temperature conversion.
-- **Color Studio**: HEX color editing, palette generation, and CSS variable copy.
-- **Focus Deck**: focus timer and local task pad.
+- **Markdown Desk**: edit Markdown, preview it locally, export a .md file, or explicitly send the document text to Rustite's clipboard.
+- **JSON Workshop**: validate, format, and minify JSON, then send formatted JSON to Rustite's clipboard.
+- **UnitLab**: convert length, mass, and temperature, then send the displayed conversion result to Rustite's clipboard.
+- **Color Studio**: generate a color palette and send the resulting CSS variables to Rustite's clipboard.
+- **Focus Deck**: use a focus timer and task list, then send a timer/task summary to Rustite's clipboard.
 
-Each HTML extension is a self-contained `index.html` with no remote dependencies. It runs only inside Rustite's verified extension host and uses the injected `window.Rustite` bridge. The current bridge supports installed-component discovery and approved browser navigation.
+These are self-contained HTML extensions, installed and launched only by Rustite's restricted extension host. They do not call Chrome, a generic HTML viewer, arbitrary web origins, or a custom localhost endpoint. Clipboard access is capability-gated and only occurs when the user presses the relevant send action.
 
 ## Android companion apps
 
-Five native companion source projects are in [companions](companions/README.md): Device Observatory, QR Studio, File Pilot, Voice Notes, and Network Observatory. Each app includes the shared Local API SDK and user-visible controls for component discovery and approved URL opening in Rustite.
+- **Device Observatory**: compare its read-only device snapshot with Rustite's host-device snapshot using `device.info.read`.
+- **QR Studio**: scan a QR code and, after checking the content, open a scanned HTTP(S) website directly in a Rustite tab using `browser.open`.
+- **File Pilot**: select a file with Android's system picker and request Rustite to open its share sheet using `file.share`.
+- **Voice Notes**: record and play private audio notes, then request Rustite to share the latest recording using `file.share`.
+- **Network Observatory**: compare the companion's connection state with Rustite's host network state using `network.status.read`.
+
+The shared SDK lives in `companions/sdk/`. It authenticates to Rustite's explicit Binder endpoint and performs requests on worker threads. Each capability has its own Rustite approval. File-sharing requests grant Rustite temporary read access only to the selected content URI.
+
+## Local API
+
+The host services currently demonstrated by these modules are:
+
+- `browser.open`: open a validated HTTP(S) URL in a regular tab or Void.
+- `component.list`: discover installed components.
+- `device.info.read`: read Rustite's device model and Android version.
+- `network.status.read`: read network transport, validated-internet, and metered state.
+- `clipboard.write`: write component-supplied text to the clipboard after approval.
+- `file.share`: open Android's share sheet for a selected content URI after approval.
+
+Each permission is separate. The broker never reads clipboard contents, captures network traffic, or scans arbitrary files. See the [Local API contract](https://github.com/mohammedlway3-coder/Rustite/blob/main/docs/developer/LOCAL_API.md).
 
 ## Publishing
 
-The HTML packaging workflow creates ZIP artifacts and a Marketplace publication pull request. The companion build workflow compiles and signs all five APKs using the protected shared signing key, then creates a publication pull request with APKs and manifests. After review and merge, the protected signing workflow validates and signs the Marketplace metadata.
+HTML packaging produces versioned ZIP bundles and a publication PR. Companion publishing compiles and signs five APKs using the protected shared Android signing key, then creates a publication PR with APKs and manifests. After review and merge, the protected metadata workflow validates the module artifacts, signs their manifests, and regenerates `index.json`.
 
-The Android Local API transport and HTML bridge are implemented in Rustite. The companion approval flow and the browser navigation handoff still require end-to-end testing on physical devices. File sharing, device data APIs, and production component-to-component service registrations remain future capabilities.
+Do not commit signing keys, passwords, access tokens, or private data. A valid signature establishes approved provenance and integrity, not that a component is harmless. Review source, permissions, requested capabilities, and build provenance.
