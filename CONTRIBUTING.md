@@ -12,7 +12,7 @@ HTML extensions are installed and launched by Rustite. They are not generic HTML
 - Rustite installs the verified archive into private storage and runs it in its restricted extension host.
 - Use only the injected `window.Rustite` bridge for supported host capabilities. Do not create your own localhost connection.
 
-The current HTML bridge supports `component.list` and approved `browser.open` requests. Further APIs require explicit design, implementation, and user approval.
+The current HTML bridge supports `clipboard.write` for extension-generated output, alongside `component.list` and approved `browser.open`. Each extension should expose the clipboard action as a clear, user-initiated feature related to its own output.
 
 ## 2. Native companion apps
 
@@ -24,7 +24,7 @@ Native companions are for genuine Android capabilities. Five example projects ar
 - APKs must be signed by the protected shared Rustite signing identity. Contributors never receive or upload the private signing key.
 - Package names must be unique and must match the trusted Rustite companion registry.
 
-The current companion SDK demonstrates `component.list` and `browser.open`. Each capability is separately approved in Rustite and granted with a short-lived component-scoped token.
+The current companion SDK supports `browser.open`, `component.list`, `device.info.read`, `network.status.read`, and `file.share`. Use the API that matches the companion's purpose: QR Studio opens scanned links, Device Observatory and Network Observatory compare host snapshots, and File Pilot and Voice Notes share user-selected content. Each capability is separately approved in Rustite and granted with a short-lived component-scoped token.
 
 ## 3. Manifest and release layout
 
