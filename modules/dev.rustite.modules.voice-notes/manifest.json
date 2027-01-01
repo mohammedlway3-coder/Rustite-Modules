@@ -16,19 +16,14 @@
   "artifacts": {
     "full": {
       "path": "releases/1.1.0/voice-notes-1.1.0.apk",
-      "sizeBytes": 1690766,
-      "sha256": "b351671d59cff3db5a2733caac99b726cf8b86c5318143d399b44a058dc49325",
+      "sizeBytes": 1690958,
+      "sha256": "fb1bc866c77bff87f79d8c465a3a795791b66f8ad4d49c67318924f5ca77882c",
       "url": "https://raw.githubusercontent.com/mohammedlway3-coder/Rustite-Modules/main/modules/dev.rustite.modules.voice-notes/releases/1.1.0/voice-notes-1.1.0.apk"
     }
   },
   "android": {
     "packageName": "dev.rustite.companion.voicenotes",
-    "versionCode": 24,
+    "versionCode": 26,
     "signingCertificateSha256": "b5bd295bf5d8548eaef3eb41309ec1629c596832c790246f72d8c5acbc787fb7"
-  },
-  "signature": {
-    "algorithm": "Ed25519",
-    "keyId": "rustite-marketplace-2026-12",
-    "value": "znoAn+wQ+Oa+v6TfyACjwHZeqRAih96LQMRT+DFuX+RChZscG0GoAV7PN9BkUfBYda2l1jowxsudID4lkNG+DA=="
   }
 }
