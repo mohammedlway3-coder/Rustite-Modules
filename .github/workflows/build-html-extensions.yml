@@ -66,7 +66,8 @@ jobs:
         run: |
           set -euo pipefail
           branch="publish/html-extensions-v1.0.0"
-          git switch -C "$branch"
+          git fetch origin main
+          git switch -C "$branch" FETCH_HEAD
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm -r modules/dev.rustite.calculator .github/workflows/build-calculator-module.yml
